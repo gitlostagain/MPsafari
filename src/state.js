@@ -14,4 +14,5 @@ export const state = {
     calendarYear: new Date().getFullYear(),
     currentAvailabilityData: null,
     viewMode: 'single', // 'single' | 'calendar'
+    hasSearched: false,
 };

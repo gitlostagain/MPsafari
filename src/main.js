@@ -174,8 +174,8 @@ function initSearchForm() {
             target.classList.add('active');
             state.viewMode = target.dataset.mode;
             
-            // Auto-refresh if data is ready
-            if (state.selectedReserves.length > 0 && state.selectedDate) {
+            // Auto-refresh if data is ready and search was triggered at least once
+            if (state.selectedReserves.length > 0 && state.selectedDate && state.hasSearched) {
                 fetchAndRenderAvailability();
             }
         });
@@ -333,6 +333,7 @@ function initSearchForm() {
         const d = new Date(state.selectedDate + 'T00:00:00');
         const statsDate = document.getElementById('stats-date-value');
         if (statsDate) statsDate.textContent = formatDateShort(d);
+        state.hasSearched = true;
         fetchAndRenderAvailability();
     });
 }
@@ -632,8 +633,18 @@ function renderCalendarView() {
 
     let html = '';
 
-    const firstResult = state.currentAvailabilityData[0];
-    const dates = Object.keys(firstResult.daysData).sort();
+    let dates = [];
+    const firstValidResult = state.currentAvailabilityData.find(r => r.daysData);
+    if (firstValidResult) {
+        dates = Object.keys(firstValidResult.daysData).sort();
+    } else {
+        // Fallback: manually construct 7 days from selectedDate
+        for (let i = 0; i < 7; i++) {
+            const d = new Date(state.selectedDate + 'T12:00:00');
+            d.setDate(d.getDate() + i);
+            dates.push(d.toISOString().split('T')[0]);
+        }
+    }
 
     state.currentAvailabilityData.forEach(item => {
         const { reserve, daysData, error, source } = item;
@@ -663,7 +674,7 @@ function renderCalendarView() {
 
         const coreZonesMap = new Map();
         dates.forEach(d => {
-            if (daysData[d]) {
+            if (daysData && daysData[d]) {
                 daysData[d].filter(z => z.isCore).forEach(z => {
                     coreZonesMap.set(z.zoneId, z.zoneName);
                 });
@@ -702,7 +713,7 @@ function renderCalendarView() {
                 <td class="sticky-col"><div class="cal-zone-name">${zoneName}</div></td>`;
             
             dates.forEach(d => {
-                const dayZones = daysData[d] || [];
+                const dayZones = (daysData && daysData[d]) ? daysData[d] : [];
                 
                 ['morning', 'evening'].forEach(s => {
                     const zoneData = dayZones.find(z => z.zoneId === zoneId && z.shift === s);

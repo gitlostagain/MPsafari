@@ -26,6 +26,10 @@ class SimpleCache:
         return None
 
     def set(self, key, value):
+        # Prevent memory leak by cleaning up expired keys when cache grows
+        if len(self.cache) > 1000:
+            now = time.time()
+            self.cache = {k: v for k, v in self.cache.items() if now - v[1] < self.ttl}
         self.cache[key] = (value, time.time())
 
 data_cache = SimpleCache(ttl=180)
@@ -82,6 +86,7 @@ def fetch_live_data(park_id, date_str, shift, ticket_type='N'):
             return None
             
         # 2. Format date (MPOnline expects e.g., 'Sun, 24 May 2026')
+        formatted_date = date_str
         date_variants = [date_str]
         try:
             dt = datetime.strptime(date_str, '%Y-%m-%d')

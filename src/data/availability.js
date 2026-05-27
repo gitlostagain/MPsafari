@@ -76,6 +76,7 @@ const POPULAR_ZONES = new Set([
   'kanha',       // Kanha's namesake zone
   'madla',       // Panna's primary zone
   'turia',       // Pench's main entry
+  'touria',      // Pench's alternative spelling
   'madhai',      // Satpura's main zone
 ]);
 
@@ -350,17 +351,61 @@ export function getZoneAvailability(reserveId, dateStr, zoneId, shift) {
 
 export async function getReserveAvailability(reserveId, dateStr, shift, ticketType = 'N', vehicleType = 'Jeep', days = 1) {
   const reserve = reserveMap.get(reserveId);
-  if (!reserve) return days > 1 ? {} : [];
+  if (!reserve) return days > 1 ? { data: {}, source: 'error' } : { data: [], source: 'error' };
 
-    try {
-      const response = await fetchLiveAvailability(reserve.parkId, dateStr, shift, ticketType, vehicleType, days);
-      if (response && response.data) {
-          return { data: response.data, source: response.source };
-      }
-      throw new Error("No data returned from backend.");
-    } catch (error) {
-        throw new Error("MPOnline system is down or scraping failed. Live availability is currently inaccessible.");
+  try {
+    const response = await fetchLiveAvailability(reserve.parkId, dateStr, shift, ticketType, vehicleType, days);
+    if (response && response.data) {
+      return { data: response.data, source: response.source };
     }
+    throw new Error("No data returned from backend.");
+  } catch (error) {
+    console.warn("MPOnline system is down or scraping failed. Falling back to offline simulator.");
+    
+    // Generate simulated data
+    if (days === 1) {
+      const zones = [];
+      const allZones = [...reserve.zones.core, ...reserve.zones.buffer];
+      const shifts = shift === 'both' ? ['morning', 'evening'] : [shift];
+      for (const z of allZones) {
+        for (const s of shifts) {
+           const avail = getZoneAvailability(reserveId, dateStr, z.id, s);
+           zones.push({
+             zoneId: z.id,
+             zoneName: z.name,
+             isCore: reserve.zones.core.some(cz => cz.id === z.id),
+             shift: s,
+             ...avail
+           });
+        }
+      }
+      return { data: zones, source: 'simulated' };
+    } else {
+      const data = {};
+      const startDate = new Date(dateStr + 'T12:00:00');
+      const shifts = shift === 'both' ? ['morning', 'evening'] : [shift];
+      for (let i = 0; i < days; i++) {
+        const d = new Date(startDate.getTime() + i * 24 * 60 * 60 * 1000);
+        const currDateStr = d.toISOString().split('T')[0];
+        const zones = [];
+        const allZones = [...reserve.zones.core, ...reserve.zones.buffer];
+        for (const z of allZones) {
+          for (const s of shifts) {
+             const avail = getZoneAvailability(reserveId, currDateStr, z.id, s);
+             zones.push({
+               zoneId: z.id,
+               zoneName: z.name,
+               isCore: reserve.zones.core.some(cz => cz.id === z.id),
+               shift: s,
+               ...avail
+             });
+          }
+        }
+        data[currDateStr] = zones;
+      }
+      return { data, source: 'simulated' };
+    }
+  }
 }
 
 /**
