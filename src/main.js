@@ -48,14 +48,30 @@ function escapeHTML(str) {
 
 // ─── Initialize App ──────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+    // Initialize premium date picker (Flatpickr)
+    const dateInput = document.getElementById('search-date');
+    if (window.flatpickr) {
+        window.flatpickr(dateInput, {
+            minDate: "today",
+            dateFormat: "Y-m-d",
+            disableMobile: true,
+            onChange: function(selectedDates, dateStr, instance) {
+                state.selectedDate = dateStr;
+            }
+        });
+    }
+
     // Set default date to tomorrow
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    state.selectedDate = formatDateISO(tomorrow);
-
-    // Set default date in search form
-    const searchDate = document.getElementById('search-date');
-    if (searchDate) searchDate.value = formatDateISO(tomorrow);
+    const tmrwStr = formatDateISO(tomorrow);
+    if (dateInput) {
+        dateInput.value = tmrwStr;
+        if (dateInput._flatpickr) {
+            dateInput._flatpickr.setDate(tmrwStr);
+        }
+    }
+    state.selectedDate = tmrwStr;
 
     // Initialize all sections
     renderAlerts();
@@ -111,11 +127,18 @@ function selectReserve(reserveIds) {
     const triggerEl = document.getElementById('custom-select-trigger');
     if (triggerEl) {
         triggerEl.innerHTML = '';
+        const activeCount = reserves.filter(r => r.status !== 'coming-soon').length;
         if (state.selectedReserves.length === 0) {
             const p = document.createElement('span');
             p.className = 'custom-select-placeholder';
             p.textContent = 'Select one or more reserves\u2026';
             triggerEl.appendChild(p);
+        } else if (state.selectedReserves.length > 2) {
+            const pill = document.createElement('span');
+            pill.className = 'selected-pill';
+            const text = state.selectedReserves.length === activeCount ? 'All Parks Selected' : `${state.selectedReserves.length} Parks Selected`;
+            pill.innerHTML = `${text}<span class="selected-pill-remove" data-id="clear-all">\u00d7</span>`;
+            triggerEl.appendChild(pill);
         } else {
             state.selectedReserves.forEach(id => {
                 const r = reserves.find(x => x.id === id);
@@ -235,8 +258,15 @@ function initSearchForm() {
     // Rebuild pills from state
     function syncTrigger() {
         trigger.innerHTML = '';
+        const activeCount = reserves.filter(r => r.status !== 'coming-soon').length;
         if (state.selectedReserves.length === 0) {
             trigger.appendChild(placeholder);
+        } else if (state.selectedReserves.length > 2) {
+            const pill = document.createElement('span');
+            pill.className = 'selected-pill';
+            const text = state.selectedReserves.length === activeCount ? 'All Parks Selected' : `${state.selectedReserves.length} Parks Selected`;
+            pill.innerHTML = `${text}<span class="selected-pill-remove" data-id="clear-all">×</span>`;
+            trigger.appendChild(pill);
         } else {
             state.selectedReserves.forEach(id => {
                 const r = reserves.find(x => x.id === id);
@@ -259,9 +289,20 @@ function initSearchForm() {
         if (!btn) return;
         e.stopPropagation();
         const id = btn.dataset.id;
-        const cb = dropdown.querySelector(`input[value="${id}"]`);
-        if (cb) cb.checked = false;
-        state.selectedReserves = state.selectedReserves.filter(x => x !== id);
+        
+        if (id === 'clear-all') {
+            dropdown.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            state.selectedReserves = [];
+        } else {
+            const cb = dropdown.querySelector(`input[value="${id}"]`);
+            if (cb) cb.checked = false;
+            state.selectedReserves = state.selectedReserves.filter(x => x !== id);
+            
+            // Uncheck 'Select All' if a specific item is unchecked
+            const selectAllCb = dropdown.querySelector('#select-all-reserves');
+            if (selectAllCb) selectAllCb.checked = false;
+        }
+        
         syncTrigger();
         selectReserve([...state.selectedReserves]);
     });
