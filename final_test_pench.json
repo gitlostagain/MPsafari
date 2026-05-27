@@ -1,0 +1,98 @@
+{
+  "status": "success",
+  "reserveName": "Pench Tiger Reserve",
+  "parkId": "4",
+  "pricing": {
+    "indian": {
+      "weekday": 8000,
+      "weekend": 9000
+    },
+    "foreign": {
+      "weekday": 13000,
+      "weekend": 14500
+    }
+  },
+  "zones": {
+    "core": [
+      {
+        "id": "turia",
+        "name": "Turia",
+        "gate": "Turia Gate"
+      },
+      {
+        "id": "karmajhiri",
+        "name": "Karmajhiri",
+        "gate": "Karmajhiri Gate"
+      },
+      {
+        "id": "jamtara",
+        "name": "Jamtara",
+        "gate": "Jamtara Gate"
+      }
+    ],
+    "buffer": [
+      {
+        "id": "rukhad",
+        "name": "Rukhad",
+        "gate": "Rukhad Gate"
+      },
+      {
+        "id": "khawasa",
+        "name": "Khawasa",
+        "gate": "Khawasa Gate"
+      },
+      {
+        "id": "teliya",
+        "name": "Teliya",
+        "gate": "Teliya Gate"
+      },
+      {
+        "id": "khumbhpani",
+        "name": "Khumbhpani",
+        "gate": "Khumbhpani Gate"
+      }
+    ]
+  },
+  "availabilityTest": [
+    {
+      "zoneId": "turia",
+      "zoneName": "Turia",
+      "type": null,
+      "inferredIsCore": true,
+      "gate": "Turia Gate",
+      "totalJeeps": 15,
+      "availableJeeps": 1,
+      "status": "limited"
+    },
+    {
+      "zoneId": "karmajhiri",
+      "zoneName": "Karmajhiri",
+      "type": null,
+      "inferredIsCore": true,
+      "gate": "Karmajhiri Gate",
+      "totalJeeps": 19,
+      "availableJeeps": 4,
+      "status": "available"
+    },
+    {
+      "zoneId": "jamtara",
+      "zoneName": "Jamtara",
+      "type": null,
+      "inferredIsCore": true,
+      "gate": "Jamtara Gate",
+      "totalJeeps": 12,
+      "availableJeeps": 4,
+      "status": "available"
+    },
+    {
+      "zoneId": "rukhad",
+      "zoneName": "Rukhad",
+      "type": null,
+      "inferredIsCore": false,
+      "gate": "Rukhad Gate",
+      "totalJeeps": 11,
+      "availableJeeps": 5,
+      "status": "available"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+</head>
+<body>
+    <script type="module">
+        import { getReserveAvailability } from './src/data/availability.js';
+        import { reserves } from './src/data/reserves.js';
+
+        async function runTest() {
+            try {
+                const panna = reserves.find(r => r.id === 'panna');
+                const pannaAvailM = await getReserveAvailability('panna', '2026-05-24', 'Morning');
+                const pannaAvailE = await getReserveAvailability('panna', '2026-05-24', 'Evening');
+                
+                window.testResult = {
+                    ui: panna,
+                    morning: pannaAvailM,
+                    evening: pannaAvailE
+                };
+            } catch(e) {
+                window.testResult = { error: e.message || e.toString() };
+            }
+        }
+        runTest();
+    </script>
+</body>
+</html>

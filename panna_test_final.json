@@ -1,0 +1,4066 @@
+{
+  "ui": {
+    "id": "panna",
+    "parkId": "3",
+    "name": "Panna Tiger Reserve",
+    "shortName": "Panna",
+    "district": "Panna / Chhatarpur",
+    "state": "Madhya Pradesh",
+    "area": "576 sq km",
+    "established": 1981,
+    "tigerCount": "55+",
+    "description": "Panna is a remarkable tiger conservation success story \u2014 its population was restored from zero through reintroduction. The stunning Ken River gorge and Raneh Falls offer unique boat safari experiences alongside jeep drives.",
+    "image": "images/panna.png",
+    "status": "active",
+    "zones": {
+      "core": [
+        {
+          "id": "madla",
+          "name": "Madla",
+          "gate": "Madla Gate"
+        },
+        {
+          "id": "hinouta",
+          "name": "Hinouta",
+          "gate": "Hinouta Gate"
+        },
+        {
+          "id": "akola",
+          "name": "Akola",
+          "gate": "Akola Gate"
+        }
+      ],
+      "buffer": [
+        {
+          "id": "jhinna",
+          "name": "Jhinna",
+          "gate": "Jhinna Gate"
+        },
+        {
+          "id": "kishangarh",
+          "name": "Kishangarh",
+          "gate": "Kishangarh Gate"
+        }
+      ]
+    },
+    "safariTypes": [
+      {
+        "type": "jeep",
+        "label": "Jeep Safari",
+        "capacity": 6,
+        "icon": "\ud83d\ude99"
+      },
+      {
+        "type": "boat",
+        "label": "Boat Safari (Ken River)",
+        "capacity": 8,
+        "icon": "\ud83d\udea4"
+      }
+    ],
+    "pricing": {
+      "indian": {
+        "weekday": 7500,
+        "weekend": 8500
+      },
+      "foreign": {
+        "weekday": 12000,
+        "weekend": 13500
+      }
+    },
+    "timings": {
+      "morning": {
+        "entry": "5:30 AM - 6:30 AM",
+        "exit": "10:30 AM - 11:30 AM"
+      },
+      "evening": {
+        "entry": "2:30 PM - 3:30 PM",
+        "exit": "5:30 PM - 6:30 PM"
+      }
+    },
+    "season": {
+      "open": "October 1",
+      "close": "June 30",
+      "monsoonClosed": true
+    },
+    "weeklyOff": "Wednesday afternoon",
+    "bookingUrl": "https://forest.mponline.gov.in/Search.aspx?park=3",
+    "highlights": [
+      "Incredible tiger reintroduction success \u2014 from 0 to 55+ tigers",
+      "Boat safaris on the scenic Ken River gorge",
+      "Proximity to UNESCO World Heritage Site Khajuraho",
+      "Vulture conservation program with nesting cliffs"
+    ]
+  },
+  "morning": [
+    {
+      "availableJeeps": 4,
+      "availableSeats": 20,
+      "bookedJeeps": 14,
+      "bookedSeats": 88,
+      "isCore": true,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 18,
+      "totalSeats": 108,
+      "zoneId": "madla",
+      "zoneName": "Madla"
+    },
+    {
+      "availableJeeps": 6,
+      "availableSeats": 28,
+      "bookedJeeps": 8,
+      "bookedSeats": 56,
+      "isCore": true,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 14,
+      "totalSeats": 84,
+      "zoneId": "hinouta",
+      "zoneName": "Hinouta"
+    },
+    {
+      "availableJeeps": 7,
+      "availableSeats": 32,
+      "bookedJeeps": 11,
+      "bookedSeats": 76,
+      "isCore": true,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 18,
+      "totalSeats": 108,
+      "zoneId": "akola",
+      "zoneName": "Akola"
+    },
+    {
+      "availableJeeps": 2,
+      "availableSeats": 12,
+      "bookedJeeps": 8,
+      "bookedSeats": 48,
+      "isCore": false,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "limited",
+      "totalJeeps": 10,
+      "totalSeats": 60,
+      "zoneId": "jhinna",
+      "zoneName": "Jhinna"
+    },
+    {
+      "availableJeeps": 4,
+      "availableSeats": 18,
+      "bookedJeeps": 4,
+      "bookedSeats": 30,
+      "isCore": false,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 8,
+      "totalSeats": 48,
+      "zoneId": "kishangarh",
+      "zoneName": "Kishangarh"
+    }
+  ],
+  "evening": [
+    {
+      "availableJeeps": 4,
+      "availableSeats": 22,
+      "bookedJeeps": 8,
+      "bookedSeats": 50,
+      "isCore": true,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 12,
+      "totalSeats": 72,
+      "zoneId": "madla",
+      "zoneName": "Madla"
+    },
+    {
+      "availableJeeps": 8,
+      "availableSeats": 46,
+      "bookedJeeps": 11,
+      "bookedSeats": 68,
+      "isCore": true,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 19,
+      "totalSeats": 114,
+      "zoneId": "hinouta",
+      "zoneName": "Hinouta"
+    },
+    {
+      "availableJeeps": 4,
+      "availableSeats": 22,
+      "bookedJeeps": 11,
+      "bookedSeats": 68,
+      "isCore": true,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 15,
+      "totalSeats": 90,
+      "zoneId": "akola",
+      "zoneName": "Akola"
+    },
+    {
+      "availableJeeps": 4,
+      "availableSeats": 18,
+      "bookedJeeps": 4,
+      "bookedSeats": 30,
+      "isCore": false,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 8,
+      "totalSeats": 48,
+      "zoneId": "jhinna",
+      "zoneName": "Jhinna"
+    },
+    {
+      "availableJeeps": 3,
+      "availableSeats": 13,
+      "bookedJeeps": 7,
+      "bookedSeats": 47,
+      "isCore": false,
+      "jeeps": [
+        {
+          "id": 0,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": true,
+              "id": 4
+            },
+            {
+              "booked": true,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": true,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "seats": [
+            {
+              "booked": false,
+              "id": 0
+            },
+            {
+              "booked": false,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": true,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "seats": [
+            {
+              "booked": true,
+              "id": 0
+            },
+            {
+              "booked": true,
+              "id": 1
+            },
+            {
+              "booked": false,
+              "id": 2
+            },
+            {
+              "booked": false,
+              "id": 3
+            },
+            {
+              "booked": false,
+              "id": 4
+            },
+            {
+              "booked": false,
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "status": "available",
+      "totalJeeps": 10,
+      "totalSeats": 60,
+      "zoneId": "kishangarh",
+      "zoneName": "Kishangarh"
+    }
+  ]
+}
