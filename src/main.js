@@ -5,6 +5,10 @@
  */
 
 import { reserves, recentAlerts } from './data/reserves.js';
+import { renderSkeletons } from './ui/skeleton.js';
+import { showToast } from './ui/toast.js';
+import { renderAvailabilityGrid } from './views/singleDayView.js';
+import { renderCalendarView } from './views/calendarView.js';
 import {
     getZoneAvailability,
     getReserveAvailability,
@@ -389,13 +393,15 @@ async function fetchAndRenderAvailability() {
     if (!resultsEl || !loadingState) return;
     if (state.selectedReserves.length === 0 || !state.selectedDate) return;
 
-    // Show Loading
-    resultsEl.classList.add('hidden');
+    // Show Skeleton Loaders instead of generic spinner
+    resultsEl.classList.remove('hidden');
     closedNotice?.classList.add('hidden');
     summaryEl?.classList.add('hidden');
     document.getElementById('cta-section')?.classList.add('hidden');
     document.getElementById('pricing-section')?.classList.add('hidden');
-    loadingState.classList.remove('hidden');
+    loadingState?.classList.add('hidden');
+    
+    document.getElementById('zones-grid').innerHTML = renderSkeletons(state.viewMode, 3);
 
     const dateStr = state.selectedDate;
     const isCalendar = state.viewMode === 'calendar';
@@ -476,133 +482,7 @@ async function fetchAndRenderAvailability() {
     }
 }
 
-function renderAvailabilityGrid() {
-    const resultsEl = document.getElementById('availability-results');
-    const zonesGrid = document.getElementById('zones-grid');
-    const summaryEl = document.getElementById('availability-summary');
-
-    if (!resultsEl || !zonesGrid) return;
-    if (!state.currentAvailabilityData || state.currentAvailabilityData.length === 0) return;
-
-    resultsEl.classList.remove('hidden');
-    summaryEl?.classList.remove('hidden');
-    document.getElementById('cta-section')?.classList.remove('hidden');
-    document.getElementById('pricing-section')?.classList.remove('hidden');
-
-    let totalJeeps = 0, totalBooked = 0;
-    let html = '';
-
-    // Normalise zone IDs: treat hyphens and spaces as equivalent for matching
-    const normaliseId = (id) => (id || '').toLowerCase().replace(/-/g, ' ');
-
-    state.currentAvailabilityData.forEach(item => {
-        const { reserve, zones, error, source } = item;
-
-        const statusBadge = reserve.status === 'limited'
-            ? `<span class="zone-type-badge badge-buffer" style="font-size:0.7rem;">Limited Slots</span>`
-            : '';
-
-        html += `<div class="reserve-result-header">
-            <div class="reserve-result-header-left">
-                <h3 class="reserve-result-name">${reserve.name}</h3>
-                <span class="reserve-result-meta">${reserve.district} &bull; ${reserve.tigerCount} Tigers ${statusBadge}</span>
-            </div>
-        </div>`;
-
-        if (error) {
-            const isComingSoon = reserve.status === 'coming-soon';
-            html += `<div class="result-info-banner ${isComingSoon ? 'banner-coming-soon' : 'banner-error'}">
-                <span class="banner-icon">${isComingSoon ? '🔜' : 'ℹ️'}</span>
-                <p>${error}</p>
-            </div>`;
-            return;
-        }
-        
-        if (source === 'simulated') {
-            html += `<div class="result-info-banner banner-error" style="background:var(--bg-tertiary);border-color:#ff9800;color:#e65100;">
-                <span class="banner-icon">⚠️</span>
-                <p>MPOnline connection failed. Showing offline estimated availability.</p>
-            </div>`;
-        }
-
-        let filteredZones = zones || [];
-        if (state.selectedZoneType === 'core') {
-            filteredZones = filteredZones.filter(a => a.isCore === true || (a.isCore === undefined && reserve.zones.core.map(z => normaliseId(z.id)).includes(normaliseId(a.zoneId))));
-        } else if (state.selectedZoneType === 'buffer') {
-            filteredZones = filteredZones.filter(a => a.isCore === false || (a.isCore === undefined && reserve.zones.buffer.map(z => normaliseId(z.id)).includes(normaliseId(a.zoneId))));
-        }
-
-        filteredZones.forEach(z => {
-            totalJeeps += z.totalJeeps || 0;
-            totalBooked += z.bookedJeeps || 0;
-        });
-
-        if (filteredZones.length === 0) {
-            html += `<div class="result-info-banner banner-error"><span class="banner-icon">ℹ</span><p>No ${state.selectedZoneType} zones found for the selected filters.</p></div>`;
-            return;
-        }
-
-        html += `<div class="availability-table-wrapper animate-fade-in-up">
-            <table class="availability-table">
-                <thead>
-                    <tr>
-                        <th>Zone / Gate</th>
-                        <th>Type</th>
-                        <th>Available</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>`;
-
-        html += filteredZones.map(zoneData => {
-            const allZones = [...reserve.zones.core, ...reserve.zones.buffer];
-            // Resilient matching: normalise both sides before comparing
-            const zoneInfo = allZones.find(z => normaliseId(z.id) === normaliseId(zoneData.zoneId))
-                          || allZones.find(z => normaliseId(z.name) === normaliseId(zoneData.zoneName || ''));
-            const isCore = zoneData.isCore !== undefined
-                ? zoneData.isCore
-                : reserve.zones.core.some(z => normaliseId(z.id) === normaliseId(zoneData.zoneId));
-            const statusClass = getAvailabilityStatus(zoneData.bookedJeeps, zoneData.totalJeeps);
-            const availCount = zoneData.availableJeeps ?? 0;
-
-            return `
-                <tr>
-                    <td>
-                        <span class="table-zone-name">${zoneInfo?.name || zoneData.zoneName || zoneData.zoneId}</span>
-                        ${zoneInfo?.gate ? `<div class="table-zone-meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> ${zoneInfo.gate}</div>` : ''}
-                    </td>
-                    <td>
-                        <span class="zone-type-badge ${isCore ? 'badge-core' : 'badge-buffer'}">
-                            ${isCore ? '🟢 Core' : '🟡 Buffer'}
-                        </span>
-                        ${zoneData.shift ? `<span class="zone-type-badge" style="margin-left: 6px; background: rgba(255,255,255,0.05); color: var(--text-secondary); border: 1px solid var(--border-light);">${zoneData.shift === 'morning' ? '🌅 Morning' : '🌆 Evening'}</span>` : ''}
-                    </td>
-                    <td><span class="avail-chip ${statusClass}">${availCount} Jeeps</span></td>
-                    <td>
-                        ${availCount > 0
-                            ? `<button class="btn-primary btn-sm book-internal-btn" data-reserve="${reserve.shortName}" data-zone="${zoneInfo?.name || zoneData.zoneId}">Book Now</button>`
-                            : `<span style="font-size:0.82rem;color:var(--status-full);font-weight:600;">Fully Booked</span>`}
-                    </td>
-                </tr>
-            `;
-        }).join('');
-
-        html += `</tbody></table></div>`;
-    });
-
-    zonesGrid.innerHTML = html;
-
-    const totalAvailable = totalJeeps - totalBooked;
-    const totalAvailableSeats = totalAvailable * 6;
-
-    const el = (id) => document.getElementById(id);
-    if (el('total-jeeps')) el('total-jeeps').textContent = totalJeeps;
-    if (el('available-jeeps')) el('available-jeeps').textContent = totalAvailable;
-    if (el('booked-jeeps')) el('booked-jeeps').textContent = totalBooked;
-    if (el('available-seats')) el('available-seats').textContent = totalAvailableSeats;
-    if (el('stats-avail-value')) el('stats-avail-value').textContent = `${totalAvailable} jeeps`;
-
-}
+// Functions renderAvailabilityGrid and renderCalendarView have been modularized and imported from src/views/
 
 // ─── Modal Initialization ────────────────────────────────────
 function initModal() {
@@ -658,157 +538,7 @@ function initModal() {
     });
 }
 
-// ─── Render Calendar View ──────────────────────────────────────────
-function renderCalendarView() {
-    const resultsEl = document.getElementById('availability-results');
-    const zonesGrid = document.getElementById('zones-grid');
-    const summaryEl = document.getElementById('availability-summary');
-
-    if (!resultsEl || !zonesGrid) return;
-    if (!state.currentAvailabilityData || state.currentAvailabilityData.length === 0) return;
-
-    resultsEl.classList.remove('hidden');
-    summaryEl?.classList.remove('hidden');
-    document.getElementById('cta-section')?.classList.remove('hidden');
-    document.getElementById('pricing-section')?.classList.remove('hidden');
-
-    let html = '';
-
-    let dates = [];
-    const firstValidResult = state.currentAvailabilityData.find(r => r.daysData);
-    if (firstValidResult) {
-        dates = Object.keys(firstValidResult.daysData).sort();
-    } else {
-        // Fallback: manually construct 7 days from selectedDate
-        for (let i = 0; i < 7; i++) {
-            const d = new Date(state.selectedDate + 'T12:00:00');
-            d.setDate(d.getDate() + i);
-            dates.push(d.toISOString().split('T')[0]);
-        }
-    }
-
-    state.currentAvailabilityData.forEach(item => {
-        const { reserve, daysData, error, source } = item;
-        
-        const statusBadge = reserve.status === 'limited' 
-            ? `<span class="zone-type-badge badge-buffer" style="font-size:0.7rem;">Limited Slots</span>` 
-            : '';
-
-        html += `<div class="reserve-result-header" style="margin-top: 1.5rem;">
-            <div class="reserve-result-header-left">
-                <h3 class="reserve-result-name">${reserve.name}</h3>
-                <span class="reserve-result-meta">${reserve.district} &bull; Core Zones Only ${statusBadge}</span>
-            </div>
-        </div>`;
-
-        if (error) {
-            html += `<div class="reserve-error">${error}</div>`;
-            return;
-        }
-
-        if (source === 'simulated') {
-            html += `<div class="result-info-banner banner-error" style="background:var(--bg-tertiary);border-color:#ff9800;color:#e65100;margin:1rem 0;">
-                <span class="banner-icon">⚠️</span>
-                <p>MPOnline connection failed. Showing offline estimated availability.</p>
-            </div>`;
-        }
-
-        const coreZonesMap = new Map();
-        dates.forEach(d => {
-            if (daysData && daysData[d]) {
-                daysData[d].filter(z => z.isCore).forEach(z => {
-                    coreZonesMap.set(z.zoneId, z.zoneName);
-                });
-            }
-        });
-
-        if (coreZonesMap.size === 0) {
-            html += `<div class="empty-state">No core zones available.</div>`;
-            return;
-        }
-
-        html += `<div class="calendar-table-wrapper">
-            <table class="calendar-table">
-                <thead>
-                    <tr class="cal-tier-1">
-                        <th rowspan="2" class="sticky-col">Core Zone</th>
-                        ${dates.map(d => {
-                            const dateObj = new Date(d + 'T00:00:00');
-                            const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
-                            const dayNum = dateObj.getDate();
-                            const monthStr = dateObj.toLocaleDateString('en-US', { month: 'short' });
-                            return `<th colspan="2"><div class="cal-header-date"><span class="cal-day-name">${dayName}</span><span class="cal-day-num">${dayNum} ${monthStr}</span></div></th>`;
-                        }).join('')}
-                    </tr>
-                    <tr class="cal-tier-2">
-                        ${dates.map(() => `
-                            <th class="shift-col morning-col">M</th>
-                            <th class="shift-col evening-col">E</th>
-                        `).join('')}
-                    </tr>
-                </thead>
-                <tbody>`;
-
-        coreZonesMap.forEach((zoneName, zoneId) => {
-            html += `<tr>
-                <td class="sticky-col"><div class="cal-zone-name">${zoneName}</div></td>`;
-            
-            dates.forEach(d => {
-                const dayZones = (daysData && daysData[d]) ? daysData[d] : [];
-                
-                ['morning', 'evening'].forEach(s => {
-                    const zoneData = dayZones.find(z => z.zoneId === zoneId && z.shift === s);
-                    
-                    if (!zoneData) {
-                        html += `<td><div class="cal-cell-empty">—</div></td>`;
-                    } else if (zoneData.status === 'closed') {
-                        html += `<td><div class="cal-cell cal-cell-closed">Closed</div></td>`;
-                    } else {
-                        const avail = zoneData.availableJeeps;
-                        const statusClass = avail > 2 ? 'available' : avail > 0 ? 'limited' : 'full';
-                        const text = avail > 0 ? `${avail}` : 'Full';
-                        
-                        if (avail > 0) {
-                            html += `<td class="cal-cell-interactive" data-reserve="${reserve.shortName}" data-zone="${zoneName}" data-date="${d}">
-                                <div class="avail-chip avail-chip-${s} ${statusClass}">${text}</div>
-                            </td>`;
-                        } else {
-                            html += `<td><div class="cal-cell-empty" style="color:var(--status-full);font-weight:600;font-size:0.8rem;">Full</div></td>`;
-                        }
-                    }
-                });
-            });
-            html += `</tr>`;
-        });
-
-        html += `</tbody></table></div>`;
-    });
-
-    zonesGrid.innerHTML = html;
-
-    
-    if (summaryEl) {
-        summaryEl.innerHTML = `
-            <div class="summary-card">
-                <div class="summary-value">${dates.length}</div>
-                <div class="summary-label">Days Fetched</div>
-            </div>
-            <div class="summary-card">
-                <div class="summary-value">${state.selectedReserves.length}</div>
-                <div class="summary-label">Reserves</div>
-            </div>
-        `;
-    }
-
-    const helpers = document.createElement('div');
-    helpers.id = 'helpers-trigger';
-    const existingTrigger = document.getElementById('helpers-trigger');
-    if(!existingTrigger){
-         document.body.appendChild(helpers);
-         // using the existing utility
-         import('./utils/helpers.js').then(m => m.scrollToElement('#availability-results'));
-    }
-}
-
-// ─── Log startup ─────────────────────────────────────────────
-console.log('MP Tiger Safari loaded — clean professional booking edition');
+// ==========================================================================
+// Log startup
+// ==========================================================================
+console.log('MP Tiger Safari loaded - clean professional booking edition');
