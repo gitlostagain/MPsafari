@@ -102,6 +102,12 @@ export const reserves = [
       'most sought-after wildlife destinations.',
     image: 'images/bandhavgarh.png',
     status: 'active',
+    importantNotes: [
+      { text: 'Mobile phones are strictly prohibited inside all core zones (Tala, Magadhi, Khitauli). Devices must be deposited at the gate before entry.', type: 'warning' },
+      { text: 'Premium Tatkal booking opens 7 days prior at 11:00 AM. Standard advance booking opens 120 days prior at 11:00 AM.', type: 'info' },
+      { text: 'Cancellation charges: 0% (30+ days), 50% (15–29 days), 75% (1–14 days). MPOnline service charge of ₹100 is non-refundable.', type: 'info' },
+      { text: 'Arrive at the gate at least 30 minutes before your scheduled safari. Late arrivals may forfeit their permit.', type: 'warning' },
+    ],
     zones: {
       core: [
         { id: 'tala', name: 'Tala', gate: 'Tala Gate' },
@@ -155,6 +161,12 @@ export const reserves = [
       'and vast meadows offer some of India\'s most cinematic safari experiences.',
     image: 'images/kanha.png',
     status: 'active',
+    importantNotes: [
+      { text: 'Vehicle and guide charges are INCLUDED in the online permit price — no additional payment required at the gate. This differs from most other parks.', type: 'info' },
+      { text: 'Canter (20-seater bus) safaris are available at Kanha and Mukki zones only. Book via the correct gate (Khatia / Mukki / Sarhi).', type: 'info' },
+      { text: 'Once issued, permits are non-refundable, non-transferable, and non-cancellable.', type: 'warning' },
+      { text: 'Arrival at gate at least 30 minutes before scheduled time is mandatory. Buffer zone safaris may remain open during monsoon — check current status.', type: 'info' },
+    ],
     zones: {
       core: [
         { id: 'kanha', name: 'Kanha', gate: 'Khatia Gate' },
@@ -212,6 +224,11 @@ export const reserves = [
       'Raneh Falls offer unique boat safari experiences alongside jeep drives.',
     image: 'images/panna.png',
     status: 'active',
+    importantNotes: [
+      { text: 'Vehicle and guide charges are SEPARATE and must be paid in cash at the safari gate — they are not included in the online permit fee.', type: 'warning' },
+      { text: 'Zone cannot be changed after booking. Rescheduling requires forfeiture of the original permit amount.', type: 'warning' },
+      { text: 'Boat safari on the Ken River is seasonal and subject to river water levels. Verify availability before travel.', type: 'info' },
+    ],
     zones: {
       core: [
         { id: 'akola-core', name: 'Akola(Core)', gate: 'Akola Gate' },
@@ -265,6 +282,11 @@ export const reserves = [
       'including wild dogs, leopards, and large herds of chital and sambar.',
     image: 'images/pench.png',
     status: 'active',
+    importantNotes: [
+      { text: 'Morning safari entry time may be revised seasonally (e.g., 7:30 AM in winter months). Check the official portal for the current schedule before travel.', type: 'warning' },
+      { text: 'Touria (Turia) gate is the most popular and books out fastest. Karmajhiri and Jhamtara gates offer better last-minute availability.', type: 'info' },
+      { text: 'Zone cannot be changed after booking. Forfeiture of permit amount applies if rebooking is needed.', type: 'warning' },
+    ],
     zones: {
       core: [
         { id: 'touria', name: 'Touria', gate: 'Touria Gate' },
@@ -309,7 +331,7 @@ export const reserves = [
     parkId: '5',
     name: 'Satpura Tiger Reserve',
     shortName: 'Satpura',
-    district: 'Hoshangabad',
+    district: 'Narmadapuram',
     state: 'Madhya Pradesh',
     area: '1427 sq km',
     established: 1981,
@@ -320,6 +342,12 @@ export const reserves = [
       'density makes it the perfect off-the-beaten-path destination.',
     image: 'images/satpura.png',
     status: 'active',
+    importantNotes: [
+      { text: 'Madhai Gate access requires crossing the Denwa River by boat — factor extra transit time into your travel plan.', type: 'warning' },
+      { text: 'Boat / canoe safaris on the Denwa River and walking safaris require separate permits — they are NOT covered by the standard jeep safari booking.', type: 'info' },
+      { text: 'If you arrive more than 1 hour late for your scheduled time, your permit is automatically cancelled — no refund applies.', type: 'warning' },
+      { text: 'Churna (Bheemkund) zone: in certain cases, private pollution-free vehicles may be permitted at standard buffer rates if registered vehicles are unavailable.', type: 'info' },
+    ],
     zones: {
       core: [
         { id: 'bheemkund-churna', name: 'Bheemkund(Churna)', gate: 'Churna Gate' },
@@ -379,6 +407,11 @@ export const reserves = [
       'sal and bamboo forests provide a tranquil and crowd-free safari experience.',
     image: 'images/sanjay-dubri.png',
     status: 'active',
+    importantNotes: [
+      { text: 'Private vehicles are NOT permitted inside any zone. All safaris use authorized Forest Department jeeps only — no exceptions.', type: 'warning' },
+      { text: 'Safari vehicles do NOT provide hotel pickup or drop — you must arrange your own transport to the park gate.', type: 'info' },
+      { text: 'Prohibited items: disposable plastics, firearms, explosives, and audio devices. Wear light-colored clothing; avoid strong perfumes.', type: 'info' },
+    ],
     zones: {
       core: [
         { id: 'dubri', name: 'Dubri', gate: 'Dubri Gate' },
@@ -431,6 +464,12 @@ export const reserves = [
       'heritage with emerging tiger conservation in dry deciduous forests.',
     image: 'images/ratapani.png',
     status: 'limited',
+    importantNotes: [
+      { text: 'CRITICAL: Ratapani bookings do NOT support cancellation, add-on, or rescheduling. Book only when you are certain of your visit — no refunds under any circumstances.', type: 'warning' },
+      { text: 'The park season closes on June 15 (not June 30 like other reserves). Plan your visit accordingly.', type: 'warning' },
+      { text: 'Vehicle and guide charges are SEPARATE and must be paid in cash at the park counter.', type: 'info' },
+      { text: 'Only Jhiri and Delawadi zones are available for online booking. Bhimbetka area entry may require an offline/on-site permit.', type: 'info' },
+    ],
     zones: {
       core: [
         { id: 'delawadi', name: 'Delawadi', gate: 'Delawadi Gate' },
@@ -450,7 +489,7 @@ export const reserves = [
       morning: { entry: '5:30 AM - 6:30 AM', exit: '10:30 AM - 11:30 AM' },
       evening: { entry: '2:30 PM - 3:30 PM', exit: '5:30 PM - 6:30 PM' },
     },
-    season: { open: 'October 1', close: 'June 30', monsoonClosed: true },
+    season: { open: 'October 1', close: 'June 15', monsoonClosed: true },
     weeklyOff: 'Wednesday afternoon',
     bookingUrl: 'https://forest.mponline.gov.in/Search.aspx?park=RTR',
     highlights: [
@@ -618,33 +657,38 @@ export const reserves = [
  */
 export const recentAlerts = [
   {
-    icon: '📱',
-    text: 'Mobile phones banned in core zones (Supreme Court directive). Deposit at gate.',
-    type: 'warning',
-  },
-  {
-    icon: '🌙',
-    text: 'Night safaris banned across all tiger reserves effective Dec 2025.',
+    icon: '📵',
+    text: 'Mobile phones banned in all core zones (Supreme Court directive). Deposit at the gate before entry.',
     type: 'warning',
   },
   {
     icon: '💰',
-    text: '10% price hike on park entry tickets from July 1, 2025.',
+    text: '10% price hike on park entry tickets from July 1, 2025 (MP Govt. Order no F 14-82-1988 dated 22/10/24).',
+    type: 'warning',
+  },
+  {
+    icon: '⏰',
+    text: 'Advance booking opens 120 days prior at 11:00 AM. Tatkal opens 7 days prior. Single-seat opens 1 day prior at 2:00 PM.',
+    type: 'info',
+  },
+  {
+    icon: '🔄',
+    text: 'Cancellation policy: 0% charge (30+ days), 50% (15–29 days), 75% (1–14 days). ₹100 MPOnline service fee is always non-refundable.',
     type: 'info',
   },
   {
     icon: '🎫',
-    text: 'All safaris must be pre-booked online. No walk-in permits available.',
+    text: 'All safaris must be pre-booked online. No walk-in permits. Permits are non-transferable. Carry original govt. ID used during booking.',
     type: 'info',
   },
   {
-    icon: '⏰',
-    text: 'Advance booking opens 120 days prior at 11:00 AM daily.',
-    type: 'info',
+    icon: '🚪',
+    text: 'Arrive at the park gate at least 30 minutes before your scheduled safari time. Late arrivals forfeit their permit.',
+    type: 'warning',
   },
   {
-    icon: '📋',
-    text: 'Carry original govt. ID (Aadhaar/Passport) used during booking.',
+    icon: '🚫',
+    text: 'Parks closed every Wednesday afternoon (no evening safaris). Also closed on Holi and Diwali.',
     type: 'info',
   },
 ];
