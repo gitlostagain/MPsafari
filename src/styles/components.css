@@ -14,7 +14,7 @@
   background: linear-gradient(135deg, #fcebb6 0%, var(--accent-gold) 100%);
   color: #09090b;
   font-weight: 700;
-  border-radius: 12px;
+  border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   text-transform: uppercase;
@@ -171,7 +171,7 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 24px 48px;
-  border-radius: 16px;
+  border-radius: 6px;
   border: 1px solid var(--border-light);
 }
 
@@ -404,7 +404,7 @@ select.search-input {
 .custom-select-icon {
   width: 40px;
   height: 40px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--bg-tertiary);
   display: flex;
   align-items: center;
@@ -446,7 +446,7 @@ select.search-input {
   }
   .btn-airbnb-search {
     width: 100%;
-    border-radius: 12px;
+    border-radius: 4px;
     margin-top: 8px;
   }
 }
@@ -459,7 +459,7 @@ select.search-input {
   justify-content: space-around;
   padding: 24px;
   background: var(--bg-secondary);
-  border-radius: 16px;
+  border-radius: 6px;
   border: 1px solid var(--border-light);
   margin-top: 40px;
   margin-bottom: 32px;
@@ -501,7 +501,7 @@ select.search-input {
 .zone-card {
   background: var(--bg-secondary);
   border: 1px solid var(--border-light);
-  border-radius: 16px;
+  border-radius: 6px;
   overflow: hidden;
   transition: all var(--transition-normal);
   display: flex;
@@ -539,7 +539,7 @@ select.search-input {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: 4px;
   display: inline-block;
   width: max-content;
 }
@@ -610,7 +610,7 @@ select.search-input {
 .btn-book {
   width: 100%;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-weight: 600;
   font-size: 0.85rem;
   text-transform: uppercase;
@@ -658,14 +658,11 @@ select.search-input {
 
 .calendar-table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
   min-width: 800px;
-  background: var(--bg-secondary);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  background: var(--bg-primary);
   border: 1px solid var(--border-light);
+  font-size: 0.85rem;
 }
 
 .calendar-table th,
@@ -708,7 +705,7 @@ select.search-input {
   position: absolute;
   top: 4px; left: 4px; right: 4px; bottom: 4px;
   background: rgba(255, 255, 255, 0.04);
-  border-radius: 8px;
+  border-radius: 4px;
   z-index: -1;
   transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -778,7 +775,7 @@ select.search-input {
   padding: 64px 24px;
   background: rgba(239, 68, 68, 0.05);
   border: 1px dashed rgba(239, 68, 68, 0.3);
-  border-radius: 16px;
+  border-radius: 6px;
 }
 
 .closed-icon {
@@ -960,7 +957,7 @@ select.search-input {
   font-weight: 600;
   text-transform: uppercase;
   padding: 4px 8px;
-  border-radius: 12px;
+  border-radius: 4px;
 }
 
 .season-open { background: rgba(52, 211, 153, 0.1); color: var(--accent-green); }
@@ -1032,7 +1029,7 @@ select.search-input {
 .availability-table-wrapper {
   background: var(--bg-secondary);
   border: 1px solid var(--border-light);
-  border-radius: 16px;
+  border-radius: 6px;
   overflow: hidden;
   margin-bottom: 16px;
 }
@@ -1089,23 +1086,23 @@ select.search-input {
 .zone-type-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 0.72rem;
-  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
   letter-spacing: 0.05em;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
 }
 
 .badge-core {
-  background: rgba(226, 193, 118, 0.12);
-  color: var(--accent-gold);
-  border: 1px solid rgba(226, 193, 118, 0.3);
+  border-left: 3px solid var(--accent-gold);
 }
 
 .badge-buffer {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--text-muted);
 }
 
 /* Availability chips */
@@ -1113,43 +1110,54 @@ select.search-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 5px 14px;
-  border-radius: 100px;
-  font-size: 0.88rem;
-  font-weight: 700;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 60px;
+  transition: all 0.2s;
+  background: transparent;
+}
+
+.avail-chip::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
 }
 
 .avail-chip.available {
-  background: rgba(52, 211, 153, 0.12);
-  color: var(--accent-green);
-  border: 1px solid rgba(52, 211, 153, 0.25);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+.avail-chip.available::before {
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
 }
 
 .avail-chip.limited {
-  background: rgba(245, 158, 11, 0.12);
-  color: #f59e0b;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+.avail-chip.limited::before {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
 }
 
 .avail-chip.full {
-  background: rgba(239, 68, 68, 0.08);
-  color: var(--accent-red);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  opacity: 0.75;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+}
+.avail-chip.full::before {
+  background: var(--accent-red);
 }
 
-/* Calendar chips (morning / evening variants) */
-.avail-chip-morning.available {
-  background: rgba(245, 158, 11, 0.15);
-  color: #d97706;
-  border: 1px solid rgba(245, 158, 11, 0.3);
-}
-
-.avail-chip-evening.available {
-  background: rgba(139, 92, 246, 0.15);
-  color: #a78bfa;
-  border: 1px solid rgba(139, 92, 246, 0.3);
+.avail-chip-morning.available::before,
+.avail-chip-evening.available::before {
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px var(--accent-gold);
 }
 
 /* Book button inside table */
@@ -1220,7 +1228,7 @@ select.search-input {
   align-items: flex-start;
   gap: 12px;
   padding: 14px 18px;
-  border-radius: 12px;
+  border-radius: 4px;
   margin-bottom: 16px;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -1314,7 +1322,7 @@ select.search-input {
   width: 100%;
   padding: 8px 12px;
   border: 1px solid var(--border-light);
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 0.85rem;
   margin-bottom: 6px;
   outline: none;
@@ -1359,7 +1367,7 @@ select.search-input {
    ========================================================================== */
 .calendar-table-wrapper {
   overflow-x: auto;
-  border-radius: 16px;
+  border-radius: 6px;
   border: 1px solid var(--border-light);
   background: var(--bg-secondary);
   margin-bottom: 24px;
@@ -1472,7 +1480,7 @@ select.search-input {
   padding: 48px 24px;
   background: var(--bg-secondary);
   border: 1px dashed var(--border-light);
-  border-radius: 16px;
+  border-radius: 6px;
   margin-top: 16px;
   color: var(--text-muted);
 }
@@ -1500,7 +1508,7 @@ select.search-input {
 
 .skeleton-text { height: 1em; margin-bottom: 0.5em; border-radius: 4px; }
 .skeleton-title { height: 1.5em; width: 60%; margin-bottom: 1em; }
-.skeleton-card { height: 200px; border-radius: 16px; margin-bottom: 16px; }
+.skeleton-card { height: 200px; border-radius: 6px; margin-bottom: 16px; }
 
 /* ==========================================================================
    TOAST NOTIFICATIONS
@@ -1520,7 +1528,7 @@ select.search-input {
   border: 1px solid var(--border-light);
   color: #fff;
   padding: 16px 24px;
-  border-radius: 12px;
+  border-radius: 4px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
@@ -1548,7 +1556,7 @@ select.search-input {
   background: var(--bg-secondary) !important;
   border: 1px solid var(--border-light) !important;
   box-shadow: 0 16px 48px rgba(0,0,0,0.7) !important;
-  border-radius: 16px !important;
+  border-radius: 6px !important;
   padding: 12px;
 }
 

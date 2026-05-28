@@ -38,7 +38,7 @@ export function renderAvailabilityGrid() {
         if (error) {
             const isComingSoon = reserve.status === 'coming-soon';
             html += `<div class="result-info-banner ${isComingSoon ? 'banner-coming-soon' : 'banner-error'}">
-                <span class="banner-icon">${isComingSoon ? '⏳' : '⚠️'}</span>
+                <span class="banner-icon">${isComingSoon ? '🕒' : '⚠️'}</span>
                 <p>${error}</p>
             </div>`;
             return;
@@ -95,9 +95,9 @@ export function renderAvailabilityGrid() {
                     </td>
                     <td>
                         <span class="zone-type-badge ${isCore ? 'badge-core' : 'badge-buffer'}">
-                            ${isCore ? '🐯 Core' : '🌳 Buffer'}
+                            ${isCore ? 'Core' : 'Buffer'}
                         </span>
-                        ${zoneData.shift ? `<span class="zone-type-badge" style="margin-left: 6px; background: rgba(255,255,255,0.05); color: var(--text-secondary); border: 1px solid var(--border-light);">${zoneData.shift === 'morning' ? '🌅 Morning' : '🌇 Evening'}</span>` : ''}
+                        ${zoneData.shift ? `<span class="zone-type-badge" style="margin-left: 6px; background: rgba(255,255,255,0.05); color: var(--text-secondary); border: 1px solid var(--border-light);">${zoneData.shift === 'morning' ? 'Morning' : 'Evening'}</span>` : ''}
                     </td>
                     <td><span class="avail-chip ${statusClass}">${availCount} Jeeps</span></td>
                     <td>
