@@ -73,46 +73,63 @@ def fetch_live_data(park_id, date_str, shift, ticket_type='N'):
     url = f"https://forest.mponline.gov.in/Search.aspx?park={park_id}"
     
     try:
-        # 1. GET request to fetch hidden tokens
-        res = session.get(url, timeout=10)
-        soup = BeautifulSoup(res.text, 'html.parser')
-        
-        viewstate = soup.find('input', {'name': '__VIEWSTATE'})
-        viewstategen = soup.find('input', {'name': '__VIEWSTATEGENERATOR'})
-        eventval = soup.find('input', {'name': '__EVENTVALIDATION'})
-        
-        if not viewstate:
-            print("Failed to find __VIEWSTATE")
+        max_retries = 3
+        for attempt in range(max_retries):
+            try:
+                # 1. GET request to fetch hidden tokens
+                res = session.get(url, timeout=15)
+                soup = BeautifulSoup(res.text, 'html.parser')
+                
+                viewstate = soup.find('input', {'name': '__VIEWSTATE'})
+                viewstategen = soup.find('input', {'name': '__VIEWSTATEGENERATOR'})
+                eventval = soup.find('input', {'name': '__EVENTVALIDATION'})
+                
+                if not viewstate:
+                    print(f"Attempt {attempt + 1}: Failed to find __VIEWSTATE. Server might be busy.")
+                    if attempt < max_retries - 1:
+                        time.sleep(2 ** attempt) # Exponential backoff
+                        continue
+                    return None
+                    
+                # 2. Format date (MPOnline expects e.g., 'Sun, 24 May 2026')
+                formatted_date = date_str
+                date_variants = [date_str]
+                try:
+                    dt = datetime.strptime(date_str, '%Y-%m-%d')
+                    formatted_date = dt.strftime('%a, %d %b %Y')
+                    date_variants.append(formatted_date)
+                    # Add non-zero padded day variants
+                    date_variants.append(f"{dt.day} {dt.strftime('%b %Y')}")
+                    date_variants.append(f"{dt.strftime('%a')}, {dt.day} {dt.strftime('%b %Y')}")
+                except ValueError:
+                    pass
+                    
+                # 3. POST request
+                payload = {
+                    '__VIEWSTATE': viewstate.get('value', ''),
+                    '__VIEWSTATEGENERATOR': viewstategen.get('value', '') if viewstategen else '',
+                    '__EVENTVALIDATION': eventval.get('value', '') if eventval else '',
+                    'ctl00$ContentPlaceHolder1$Seat': ticket_type, # 'N' for Full Vehicle, 'S' for Single Seat
+                    'ctl00$ContentPlaceHolder1$txtdate': formatted_date,
+                    'ctl00$ContentPlaceHolder1$btnshow.x': '20',
+                    'ctl00$ContentPlaceHolder1$btnshow.y': '20'
+                }
+                
+                post_res = session.post(url, data=payload, timeout=20)
+                post_soup = BeautifulSoup(post_res.text, 'html.parser')
+                break # Success, exit retry loop
+                
+            except requests.exceptions.RequestException as e:
+                print(f"Attempt {attempt + 1}: Request Exception: {e}")
+                if attempt < max_retries - 1:
+                    time.sleep(2 ** attempt)
+                    continue
+                return None
+            
+        # 4. Parse results
+        if 'post_soup' not in locals():
             return None
             
-        # 2. Format date (MPOnline expects e.g., 'Sun, 24 May 2026')
-        formatted_date = date_str
-        date_variants = [date_str]
-        try:
-            dt = datetime.strptime(date_str, '%Y-%m-%d')
-            formatted_date = dt.strftime('%a, %d %b %Y')
-            date_variants.append(formatted_date)
-            # Add non-zero padded day variants
-            date_variants.append(f"{dt.day} {dt.strftime('%b %Y')}")
-            date_variants.append(f"{dt.strftime('%a')}, {dt.day} {dt.strftime('%b %Y')}")
-        except ValueError:
-            pass
-            
-        # 3. POST request
-        payload = {
-            '__VIEWSTATE': viewstate.get('value', ''),
-            '__VIEWSTATEGENERATOR': viewstategen.get('value', '') if viewstategen else '',
-            '__EVENTVALIDATION': eventval.get('value', '') if eventval else '',
-            'ctl00$ContentPlaceHolder1$Seat': ticket_type, # 'N' for Full Vehicle, 'S' for Single Seat
-            'ctl00$ContentPlaceHolder1$txtdate': formatted_date,
-            'ctl00$ContentPlaceHolder1$btnshow.x': '20',
-            'ctl00$ContentPlaceHolder1$btnshow.y': '20'
-        }
-        
-        post_res = session.post(url, data=payload, timeout=15)
-        post_soup = BeautifulSoup(post_res.text, 'html.parser')
-        
-        # 4. Parse results
         result_div = post_soup.find('div', id='searchResult')
         if not result_div:
             print("No searchResult div found")
@@ -342,4 +359,4 @@ def availability():
     return jsonify(resp)
 
 if __name__ == '__main__':
-    app.run(port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)

@@ -168,16 +168,6 @@ function selectReserve(reserveIds) {
         }
     }
 
-    // Show/hide vehicle selector for Kanha
-    const vehicleContainer = document.getElementById('search-vehicle-container');
-    if (vehicleContainer) {
-        if (state.selectedReserves.includes('kanha') || state.selectedReserves.some(id => reserves.find(r => r.id === id)?.safariTypes.some(s => s.type === 'canter'))) {
-            vehicleContainer.classList.remove('hidden');
-        } else {
-            vehicleContainer.classList.add('hidden');
-        }
-    }
-
     // Scroll to search form
     scrollToElement('#availability');
 }
@@ -372,6 +362,7 @@ function initSearchForm() {
         state.selectedZoneType = document.getElementById('search-zone-type')?.value || 'all';
         if (state.selectedReserves.length === 0 || !state.selectedDate) {
             wrapper.style.outline = '2px solid #C92A2A';
+            alert("Please select at least one Tiger Reserve to check availability.");
             setTimeout(() => wrapper.style.outline = '', 1500);
             return;
         }

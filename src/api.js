@@ -4,7 +4,7 @@
 
 export async function fetchLiveAvailability(parkId, dateStr, shift, ticketType = 'N', vehicleType = 'Jeep', days = 1) {
   try {
-    let url = `http://localhost:5000/api/availability?parkId=${parkId}&date=${dateStr}&shift=${shift}&ticketType=${ticketType}&vehicleType=${vehicleType}`;
+    let url = `http://127.0.0.1:5000/api/availability?parkId=${parkId}&date=${dateStr}&shift=${shift}&ticketType=${ticketType}&vehicleType=${vehicleType}`;
     if (days > 1) {
         url += `&days=${days}`;
     }

@@ -9,40 +9,44 @@
 
 :root {
   /* === BACKGROUND PALETTE === */
-  --bg-primary:    #151719; /* Ameliya dark-bg-color */
-  --bg-secondary:  #1c1f21;
-  --bg-tertiary:   #232729;
-  --bg-card:       #1b1d20;
+  --bg-primary:    #ffffff; /* Pure white background */
+  --bg-secondary:  #f4f7f5; /* Light green-grey for contrast */
+  --bg-tertiary:   #e6ebe8;
+  --bg-card:       #ffffff;
 
   /* === TEXT === */
-  --text-primary:   #cfcfcf; /* Ameliya dark-content-color */
-  --text-secondary: #a0a0a0;
-  --text-muted:     #7a7a7a;
+  --text-primary:   #121c15; /* Deep forest green for high contrast text */
+  --text-secondary: #4a5e50;
+  --text-muted:     #768a7d;
+  
+  /* === SEMANTIC TEXT PAIRS (For dark backgrounds) === */
+  --text-on-accent: #ffffff;
+  --text-on-hero:   #ffffff;
 
-  /* === EARTHY GOLD === */
-  --accent-gold:       #b99d75; /* Ameliya primary-color */
-  --accent-gold-light: #d1b894;
-  --accent-gold-glow:  rgba(185, 157, 117, 0.3); /* Ameliya primary-color-semi */
-  --accent-gold-bg:    rgba(185, 157, 117, 0.07);
+  /* === ACCENT (Was Gold, Now Safari Green) === */
+  --accent-gold:       #2f5938; /* Keeping variable name for compatibility, but color is green */
+  --accent-gold-light: #447a4f;
+  --accent-gold-glow:  rgba(47, 89, 56, 0.3);
+  --accent-gold-bg:    rgba(47, 89, 56, 0.07);
 
   /* === FOREST GREEN === */
-  --accent-green:       #53624e; /* Ameliya secondary-color */
+  --accent-green:       #53624e; 
   --accent-green-light: #6a7c64;
 
   /* === STATUS COLORS === */
-  --status-available: #53624e;
-  --status-limited:   #b99d75;
-  --status-full:      #8f4e3e;
-  --accent-red:       #8f4e3e;
+  --status-available: #2f5938;
+  --status-limited:   #d18f26; /* A warning orange/gold since primary is now green */
+  --status-full:      #a83232;
+  --accent-red:       #a83232;
 
   /* === BORDERS === */
-  --border-light:  rgba(185, 157, 117, 0.15);
-  --border-focus:  rgba(185, 157, 117, 0.4);
-  --border-subtle: rgba(207, 207, 207, 0.05);
+  --border-light:  rgba(47, 89, 56, 0.15);
+  --border-focus:  rgba(47, 89, 56, 0.4);
+  --border-subtle: rgba(18, 28, 21, 0.05);
 
   /* === GLASS === */
-  --glass-bg:     rgba(20, 20, 16, 0.8);
-  --glass-border: rgba(197, 164, 106, 0.08);
+  --glass-bg:     rgba(255, 255, 255, 0.85); /* Light glass */
+  --glass-border: rgba(47, 89, 56, 0.12);
 
   /* === TYPOGRAPHY === */
   /* Marcellus — elegant serif for display (same as suyashkeshari.com) */
@@ -184,7 +188,7 @@ h1, h2, h3, h4, h5, h6 {
 .stats-bar {
   position: fixed;
   top: 0; left: 0; right: 0;
-  background: rgba(14, 14, 11, 0.95);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-light);

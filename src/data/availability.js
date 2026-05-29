@@ -91,7 +91,7 @@ const POPULAR_ZONES = new Set([
  * @returns {boolean} True if the date is during monsoon closure
  */
 export function isMonsoonClosed(dateStr) {
-  const [, , monthStr] = dateStr.split('-');
+  const [yearStr, monthStr, dayStr] = dateStr.split('-');
   const month = parseInt(monthStr, 10);
   return month >= 7 && month <= 9;
 }
@@ -237,7 +237,7 @@ export function getZoneAvailability(reserveId, dateStr, zoneId, shift) {
   const seatsPerJeep = 6;
 
   // ── Compute booking rate ──────────────────────────────────────────────────
-  const [, yearStr, monthStr] = dateStr.split('-');
+  const [yearStr, monthStr, dayStr] = dateStr.split('-');
   const month = parseInt(monthStr, 10);
   const season = getSeason(month);
   const rates = SEASON_BOOKING_RATES[season];
