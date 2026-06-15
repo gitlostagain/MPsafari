@@ -2,7 +2,6 @@ export function renderSkeletons(viewMode, count = 3) {
     let html = '';
     
     if (viewMode === 'single') {
-        html += `<div class="zones-grid">`;
         for(let i = 0; i < count; i++) {
             html += `
             <div class="zone-card skeleton-card skeleton">
@@ -15,7 +14,6 @@ export function renderSkeletons(viewMode, count = 3) {
                 </div>
             </div>`;
         }
-        html += `</div>`;
     } else {
         html += `<div class="calendar-view-container">
             <table class="calendar-table" style="width: 100%">

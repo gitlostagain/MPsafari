@@ -8,7 +8,6 @@ export const state = {
     selectedZoneType: 'all',  // 'all' | 'core' | 'buffer'
     selectedShift: 'morning',
     ticketType: 'N',
-    vehicleType: 'Jeep',
     nationality: 'indian',
     calendarMonth: new Date().getMonth(),
     calendarYear: new Date().getFullYear(),

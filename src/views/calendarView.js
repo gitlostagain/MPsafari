@@ -1,5 +1,10 @@
 import { state } from '../state.js';
-import { showToast } from '../ui/toast.js';
+import { formatPricingNote } from '../utils/helpers.js';
+import {
+    buildCalendarZoneMap,
+    findCalendarZone,
+    getZoneTypeLabel,
+} from '../utils/zoneFilters.js';
 
 export function renderCalendarView() {
     const resultsEl = document.getElementById('availability-results');
@@ -11,8 +16,6 @@ export function renderCalendarView() {
 
     resultsEl.classList.remove('hidden');
     summaryEl?.classList.remove('hidden');
-    document.getElementById('cta-section')?.classList.remove('hidden');
-    document.getElementById('pricing-section')?.classList.remove('hidden');
 
     let html = '';
 
@@ -21,7 +24,6 @@ export function renderCalendarView() {
     if (firstValidResult) {
         dates = Object.keys(firstValidResult.daysData).sort();
     } else {
-        // Fallback: manually construct 7 days from selectedDate
         for (let i = 0; i < 7; i++) {
             const d = new Date(state.selectedDate + 'T12:00:00');
             d.setDate(d.getDate() + i);
@@ -29,17 +31,24 @@ export function renderCalendarView() {
         }
     }
 
+    const zoneTypeLabel = getZoneTypeLabel(state.selectedZoneType);
+    const columnLabel = state.selectedZoneType === 'buffer'
+        ? 'Buffer Zone'
+        : state.selectedZoneType === 'core'
+            ? 'Core Zone'
+            : 'Zone';
+
     state.currentAvailabilityData.forEach(item => {
         const { reserve, daysData, error, source } = item;
-        
-        const statusBadge = reserve.status === 'limited' 
-            ? `<span class="zone-type-badge badge-buffer" style="font-size:0.7rem;">Limited Slots</span>` 
+
+        const statusBadge = reserve.status === 'limited'
+            ? `<span class="zone-type-badge badge-buffer" style="font-size:0.7rem;">Limited Slots</span>`
             : '';
 
         html += `<div class="reserve-result-header" style="margin-top: 1.5rem;">
             <div class="reserve-result-header-left">
                 <h3 class="reserve-result-name">${reserve.name}</h3>
-                <span class="reserve-result-meta">${reserve.district} &bull; Core Zones Only ${statusBadge}</span>
+                <span class="reserve-result-meta">${reserve.district} &bull; ${zoneTypeLabel} ${statusBadge}</span>
             </div>
         </div>`;
 
@@ -48,7 +57,6 @@ export function renderCalendarView() {
             return;
         }
 
-        // Render park-specific important notes
         if (reserve.importantNotes && reserve.importantNotes.length > 0) {
             reserve.importantNotes.forEach(note => {
                 const icon = note.type === 'warning'
@@ -58,21 +66,19 @@ export function renderCalendarView() {
             });
         }
 
-        if (source === 'simulated') {
-            showToast("MPOnline connection failed. Showing offline estimated availability.", "warning");
+        const pricingNote = formatPricingNote(reserve, state.nationality, state.selectedDate, state.ticketType);
+        if (pricingNote) {
+            html += `<div class="park-note park-note-info">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                <span>${pricingNote}</span>
+            </div>`;
         }
 
-        const coreZonesMap = new Map();
-        dates.forEach(d => {
-            if (daysData && daysData[d]) {
-                daysData[d].filter(z => z.isCore).forEach(z => {
-                    coreZonesMap.set(z.zoneId, z.zoneName);
-                });
-            }
-        });
+        const zonesMap = buildCalendarZoneMap(daysData, dates, reserve, state.selectedZoneType);
 
-        if (coreZonesMap.size === 0) {
-            html += `<div class="empty-state">No core zones available.</div>`;
+        if (zonesMap.size === 0) {
+            const zoneLabel = state.selectedZoneType === 'all' ? '' : ` ${state.selectedZoneType}`;
+            html += `<div class="empty-state">No${zoneLabel} zones found for the selected filters.</div>`;
             return;
         }
 
@@ -80,9 +86,9 @@ export function renderCalendarView() {
             <table class="calendar-table">
                 <thead>
                     <tr class="cal-tier-1">
-                        <th rowspan="2" class="sticky-col">Core Zone</th>
+                        <th rowspan="2" class="sticky-col">${columnLabel}</th>
                         ${dates.map(d => {
-                            const dateObj = new Date(d + 'T00:00:00');
+                            const dateObj = new Date(d + 'T12:00:00');
                             const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
                             const dayNum = dateObj.getDate();
                             const monthStr = dateObj.toLocaleDateString('en-US', { month: 'short' });
@@ -98,16 +104,16 @@ export function renderCalendarView() {
                 </thead>
                 <tbody>`;
 
-        coreZonesMap.forEach((zoneName, zoneId) => {
+        zonesMap.forEach(({ zoneName }, zoneKey) => {
             html += `<tr>
                 <td class="sticky-col"><div class="cal-zone-name">${zoneName}</div></td>`;
-            
+
             dates.forEach(d => {
                 const dayZones = (daysData && daysData[d]) ? daysData[d] : [];
-                
+
                 ['morning', 'evening'].forEach(s => {
-                    const zoneData = dayZones.find(z => z.zoneId === zoneId && z.shift === s);
-                    
+                    const zoneData = findCalendarZone(dayZones, zoneKey, s);
+
                     if (!zoneData) {
                         html += `<td><div class="cal-cell-empty">-</div></td>`;
                     } else if (zoneData.status === 'closed') {
@@ -116,7 +122,7 @@ export function renderCalendarView() {
                         const avail = zoneData.availableJeeps;
                         const statusClass = avail > 2 ? 'available' : avail > 0 ? 'limited' : 'full';
                         const text = avail > 0 ? `${avail}` : 'Full';
-                        
+
                         if (avail > 0) {
                             html += `<td class="cal-cell-interactive" data-reserve="${reserve.shortName}" data-zone="${zoneName}" data-date="${d}">
                                 <div class="avail-chip avail-chip-${s} ${statusClass}">${text}</div>
@@ -144,6 +150,10 @@ export function renderCalendarView() {
             <div class="summary-card">
                 <div class="summary-value">${state.selectedReserves.length}</div>
                 <div class="summary-label">Reserves</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-value">${zoneTypeLabel}</div>
+                <div class="summary-label">Zone Filter</div>
             </div>
         `;
     }

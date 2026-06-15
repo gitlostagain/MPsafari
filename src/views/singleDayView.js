@@ -1,6 +1,6 @@
 import { state } from '../state.js';
-import { showToast } from '../ui/toast.js';
-import { getAvailabilityStatus } from '../utils/helpers.js';
+import { getAvailabilityStatus, formatPricingNote } from '../utils/helpers.js';
+import { filterZonesByType, normaliseZoneId, resolveZoneIsCore } from '../utils/zoneFilters.js';
 
 export function renderAvailabilityGrid() {
     const resultsEl = document.getElementById('availability-results');
@@ -12,14 +12,9 @@ export function renderAvailabilityGrid() {
 
     resultsEl.classList.remove('hidden');
     summaryEl?.classList.remove('hidden');
-    document.getElementById('cta-section')?.classList.remove('hidden');
-    document.getElementById('pricing-section')?.classList.remove('hidden');
 
     let totalJeeps = 0, totalBooked = 0;
     let html = '';
-
-    // Normalise zone IDs: treat hyphens and spaces as equivalent for matching
-    const normaliseId = (id) => (id || '').toLowerCase().replace(/-/g, ' ');
 
     state.currentAvailabilityData.forEach(item => {
         const { reserve, zones, error, source } = item;
@@ -35,7 +30,6 @@ export function renderAvailabilityGrid() {
             </div>
         </div>`;
 
-        // Render park-specific important notes
         if (reserve.importantNotes && reserve.importantNotes.length > 0) {
             reserve.importantNotes.forEach(note => {
                 const icon = note.type === 'warning'
@@ -54,16 +48,15 @@ export function renderAvailabilityGrid() {
             return;
         }
 
-        if (source === 'simulated') {
-            showToast("MPOnline connection failed. Showing offline estimated availability.", "warning");
+        const pricingNote = formatPricingNote(reserve, state.nationality, state.selectedDate, state.ticketType);
+        if (pricingNote) {
+            html += `<div class="park-note park-note-info">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                <span>${pricingNote}</span>
+            </div>`;
         }
 
-        let filteredZones = zones || [];
-        if (state.selectedZoneType === 'core') {
-            filteredZones = filteredZones.filter(a => a.isCore === true || (a.isCore === undefined && reserve.zones.core.map(z => normaliseId(z.id)).includes(normaliseId(a.zoneId))));
-        } else if (state.selectedZoneType === 'buffer') {
-            filteredZones = filteredZones.filter(a => a.isCore === false || (a.isCore === undefined && reserve.zones.buffer.map(z => normaliseId(z.id)).includes(normaliseId(a.zoneId))));
-        }
+        const filteredZones = filterZonesByType(zones || [], reserve, state.selectedZoneType);
 
         filteredZones.forEach(z => {
             totalJeeps += z.totalJeeps || 0;
@@ -71,7 +64,8 @@ export function renderAvailabilityGrid() {
         });
 
         if (filteredZones.length === 0) {
-            html += `<div class="result-info-banner banner-error"><span class="banner-icon">⚠️</span><p>No ${state.selectedZoneType} zones found for the selected filters.</p></div>`;
+            const zoneLabel = state.selectedZoneType === 'all' ? '' : ` ${state.selectedZoneType}`;
+            html += `<div class="result-info-banner banner-error"><span class="banner-icon">⚠️</span><p>No${zoneLabel} zones found for the selected filters.</p></div>`;
             return;
         }
 
@@ -89,11 +83,9 @@ export function renderAvailabilityGrid() {
 
         html += filteredZones.map(zoneData => {
             const allZones = [...reserve.zones.core, ...reserve.zones.buffer];
-            const zoneInfo = allZones.find(z => normaliseId(z.id) === normaliseId(zoneData.zoneId))
-                          || allZones.find(z => normaliseId(z.name) === normaliseId(zoneData.zoneName || ''));
-            const isCore = zoneData.isCore !== undefined
-                ? zoneData.isCore
-                : reserve.zones.core.some(z => normaliseId(z.id) === normaliseId(zoneData.zoneId));
+            const zoneInfo = allZones.find(z => normaliseZoneId(z.id) === normaliseZoneId(zoneData.zoneId))
+                          || allZones.find(z => normaliseZoneId(z.name) === normaliseZoneId(zoneData.zoneName || ''));
+            const isCore = resolveZoneIsCore(zoneData, reserve);
             const statusClass = getAvailabilityStatus(zoneData.bookedJeeps, zoneData.totalJeeps);
             const availCount = zoneData.availableJeeps ?? 0;
 

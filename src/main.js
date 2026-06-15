@@ -6,13 +6,10 @@
 
 import { reserves, recentAlerts } from './data/reserves.js';
 import { renderSkeletons } from './ui/skeleton.js';
-import { showToast } from './ui/toast.js';
 import { renderAvailabilityGrid } from './views/singleDayView.js';
 import { renderCalendarView } from './views/calendarView.js';
 import {
-    getZoneAvailability,
     getReserveAvailability,
-    getMonthAvailability,
     isMonsoonClosed,
     isWeeklyOff
 } from './data/availability.js';
@@ -20,7 +17,6 @@ import {
     formatDateISO,
     formatDateDisplay,
     formatDateShort,
-    formatPrice,
     getDaysInMonth,
     getFirstDayOfMonth,
     isWeekend,
@@ -88,9 +84,26 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounterAnimations();
     initSmoothScroll();
 
-    // Start firefly particles
+    // Start firefly particles (pause when hero is off-screen to save CPU)
     const fireflies = new FireflySystem('firefly-canvas');
     fireflies.start();
+    const heroSection = document.getElementById('hero');
+    if (heroSection && fireflies.canvas) {
+        const fireflyObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    fireflies.start();
+                } else {
+                    fireflies.stop();
+                }
+            });
+        }, { threshold: 0 });
+        fireflyObserver.observe(heroSection);
+    }
+
+    // Dynamic copyright year
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     // Bind alerts dismiss
     document.getElementById('dismiss-alerts')?.addEventListener('click', () => {
@@ -104,9 +117,9 @@ function renderAlerts() {
     if (!track) return;
 
     track.innerHTML = recentAlerts.map(alert => `
-        <div class="alert-item alert-${alert.type}">
-            <span class="alert-icon">${alert.icon}</span>
-            <span class="alert-text">${alert.text}</span>
+        <div class="alert-item alert-${escapeHTML(alert.type)}">
+            <span class="alert-icon">${escapeHTML(alert.icon)}</span>
+            <span class="alert-text">${escapeHTML(alert.text)}</span>
         </div>
     `).join('');
 }
@@ -356,10 +369,7 @@ function initSearchForm() {
         state.selectedReserves = Array.from(dropdown.querySelectorAll('.custom-option:not(.select-all-option) input:checked')).map(cb => cb.value);
         state.selectedDate = document.getElementById('search-date').value;
         state.selectedShift = 'both'; // Hidden from UI, default to both as per MP online
-        state.ticketType = document.getElementById('search-ticket').value;
-        state.vehicleType = document.getElementById('search-vehicle')?.value || 'Jeep';
-        state.nationality = document.getElementById('search-nationality')?.value || 'indian';
-        state.selectedZoneType = document.getElementById('search-zone-type')?.value || 'all';
+        syncSearchFilters();
         if (state.selectedReserves.length === 0 || !state.selectedDate) {
             wrapper.style.outline = '2px solid #C92A2A';
             alert("Please select at least one Tiger Reserve to check availability.");
@@ -371,6 +381,32 @@ function initSearchForm() {
         if (statsDate) statsDate.textContent = formatDateShort(d);
         state.hasSearched = true;
         fetchAndRenderAvailability();
+    });
+
+    function syncSearchFilters() {
+        state.ticketType = document.getElementById('search-ticket')?.value || 'N';
+        state.nationality = document.getElementById('search-nationality')?.value || 'indian';
+        state.selectedZoneType = document.getElementById('search-zone-type')?.value || 'all';
+    }
+
+    function rerenderFromFilters() {
+        syncSearchFilters();
+        if (!state.hasSearched || !state.currentAvailabilityData?.length) return;
+        if (state.viewMode === 'calendar') {
+            renderCalendarView();
+        } else {
+            renderAvailabilityGrid();
+        }
+    }
+
+    document.getElementById('search-nationality')?.addEventListener('change', rerenderFromFilters);
+    document.getElementById('search-zone-type')?.addEventListener('change', rerenderFromFilters);
+
+    document.getElementById('search-ticket')?.addEventListener('change', () => {
+        syncSearchFilters();
+        if (state.selectedReserves.length > 0 && state.selectedDate && state.hasSearched) {
+            fetchAndRenderAvailability();
+        }
     });
 }
 
@@ -388,8 +424,6 @@ async function fetchAndRenderAvailability() {
     resultsEl.classList.remove('hidden');
     closedNotice?.classList.add('hidden');
     summaryEl?.classList.add('hidden');
-    document.getElementById('cta-section')?.classList.add('hidden');
-    document.getElementById('pricing-section')?.classList.add('hidden');
     loadingState?.classList.add('hidden');
     
     document.getElementById('zones-grid').innerHTML = renderSkeletons(state.viewMode, 3);
@@ -416,7 +450,15 @@ async function fetchAndRenderAvailability() {
         }
 
         try {
-            const response = await getReserveAvailability(reserveId, dateStr, shift, state.ticketType, state.vehicleType, days);
+            const response = await getReserveAvailability(reserveId, dateStr, shift, state.ticketType, days);
+
+            if (response.source === 'error' || !response.data || (Array.isArray(response.data) && response.data.length === 0)) {
+                return { 
+                    reserve, 
+                    error: "Live data is currently unavailable. MPOnline may be down or experiencing issues. Please try again later or check directly at forest.mponline.gov.in." 
+                };
+            }
+
             const data = response.data;
             const source = response.source;
             
@@ -441,24 +483,16 @@ async function fetchAndRenderAvailability() {
                 }
                 return { reserve, daysData, source };
             } else {
-                // Single day mapping
-                let zones = data;
-                if (data && data.zones) {
-                    zones = data.zones.map(z => ({
-                        zoneId: z.zoneId,
-                        zoneName: z.zoneName,
-                        totalJeeps: z.availability.totalJeeps,
-                        bookedJeeps: z.availability.bookedJeeps,
-                        availableJeeps: z.availability.availableJeeps,
-                        status: z.availability.status,
-                        isCore: z.isCore
-                    }));
-                }
+                // Single day mapping - live data is always flat array of zones
+                const zones = Array.isArray(data) ? data : [];
                 return { reserve, zones, source };
             }
         } catch (error) {
             console.error(error);
-            return { reserve, error: "Failed to fetch data." };
+            return { 
+                reserve, 
+                error: "Live data is currently unavailable. MPOnline may be down or experiencing issues. Please try again later or check directly at forest.mponline.gov.in." 
+            };
         }
     });
 

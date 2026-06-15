@@ -2,9 +2,16 @@
  * API fetch logic for connecting to the Flask backend.
  */
 
-export async function fetchLiveAvailability(parkId, dateStr, shift, ticketType = 'N', vehicleType = 'Jeep', days = 1) {
+// Auto-detect: use localhost for local dev, same-origin for production.
+// Override by setting window.BACKEND_URL before this module loads.
+const BACKEND_URL = window.BACKEND_URL
+    || (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        ? 'http://127.0.0.1:5000'
+        : '');
+
+export async function fetchLiveAvailability(parkId, dateStr, shift, ticketType = 'N', days = 1) {
   try {
-    let url = `http://127.0.0.1:5000/api/availability?parkId=${parkId}&date=${dateStr}&shift=${shift}&ticketType=${ticketType}&vehicleType=${vehicleType}`;
+    let url = `${BACKEND_URL}/api/availability?parkId=${parkId}&date=${dateStr}&shift=${shift}&ticketType=${ticketType}`;
     if (days > 1) {
         url += `&days=${days}`;
     }

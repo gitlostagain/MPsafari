@@ -96,6 +96,51 @@ export function formatPrice(amount) {
 }
 
 /**
+ * Look up indicative permit price for a reserve.
+ * @param {object} reserve
+ * @param {'indian'|'foreign'} nationality
+ * @param {string} dateStr - 'YYYY-MM-DD'
+ * @param {'N'|'S'} ticketType - full vehicle or single seat
+ * @returns {{ amount: number, detail: string }|null}
+ */
+export function getReservePermitPrice(reserve, nationality, dateStr, ticketType = 'N') {
+    const tier = nationality === 'foreign' ? 'foreign' : 'indian';
+    const pricing = reserve.pricing?.[tier];
+    if (!pricing) return null;
+
+    const base = isWeekend(dateStr) ? pricing.weekend : pricing.weekday;
+    if (ticketType === 'S') {
+        return {
+            amount: Math.round(base / 6),
+            detail: 'per seat (estimated — verify on MPOnline)',
+        };
+    }
+    return {
+        amount: base,
+        detail: 'full vehicle permit (indicative)',
+    };
+}
+
+/**
+ * Format a pricing note for result headers.
+ * @param {object} reserve
+ * @param {'indian'|'foreign'} nationality
+ * @param {string} dateStr
+ * @param {'N'|'S'} ticketType
+ * @returns {string}
+ */
+export function formatPricingNote(reserve, nationality, dateStr, ticketType = 'N') {
+    const price = getReservePermitPrice(reserve, nationality, dateStr, ticketType);
+    if (!price) return '';
+
+    const natLabel = nationality === 'foreign' ? 'Foreign' : 'Indian';
+    const dayLabel = isWeekend(dateStr) ? 'Weekend' : 'Weekday';
+    const bookingLabel = ticketType === 'S' ? 'Single seat' : 'Full vehicle';
+
+    return `${natLabel} · ${dayLabel} · ${bookingLabel} from ${formatPrice(price.amount)} — ${price.detail}`;
+}
+
+/**
  * Get the number of days in a month
  * @param {number} year
  * @param {number} month - 0-indexed
