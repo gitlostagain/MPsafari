@@ -286,6 +286,12 @@
                         <!-- Populated by JS -->
                     </div>
 
+                    <!-- Live data indicator (shown only on successful live results) -->
+                    <div id="live-data-indicator" class="live-data-indicator hidden">
+                      <span class="live-dot"></span>
+                      <span id="live-data-text">Live from MPOnline</span>
+                    </div>
+
                     <!-- Pricing Info -->
 
                 </div>
@@ -411,6 +417,14 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- Set production backend URL when not running locally. -->
+    <script>
+      if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+        window.BACKEND_URL = 'https://mptigersafari-api.onrender.com';
+      }
+    </script>
+
     <script type="module" src="./src/main.js?v8"></script>
 </body>
 </html>
