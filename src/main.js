@@ -6,6 +6,7 @@
 
 import { reserves, recentAlerts } from './data/reserves.js';
 import { renderSkeletons } from './ui/skeleton.js';
+import { showToast } from './ui/toast.js';
 import { renderAvailabilityGrid } from './views/singleDayView.js';
 import { renderCalendarView } from './views/calendarView.js';
 import {
@@ -126,49 +127,18 @@ function renderAlerts() {
 
 // ─── Select Reserve ──────────────────────────────────────────
 function selectReserve(reserveIds) {
-    state.selectedReserves = Array.isArray(reserveIds) ? reserveIds : [reserveIds];
-
-
-    // Update pills
-    document.querySelectorAll('#reserve-pills .pill').forEach(pill => {
-        pill.classList.toggle('active', state.selectedReserves.includes(pill.dataset.reserveId));
-    });
-
-    // Sync checkboxes with state
-    document.querySelectorAll('.custom-option input[type="checkbox"]').forEach(cb => {
-        cb.checked = state.selectedReserves.includes(cb.value);
-        const opt = cb.closest('.custom-option');
-        if (opt) opt.classList.toggle('is-checked', cb.checked);
-    });
-    // Sync pills in trigger
-    const triggerEl = document.getElementById('custom-select-trigger');
-    if (triggerEl) {
-        triggerEl.innerHTML = '';
-        const activeCount = reserves.filter(r => r.status !== 'coming-soon').length;
-        if (state.selectedReserves.length === 0) {
-            const p = document.createElement('span');
-            p.className = 'custom-select-placeholder';
-            p.textContent = 'Select one or more reserves\u2026';
-            triggerEl.appendChild(p);
-        } else if (state.selectedReserves.length > 2) {
-            const pill = document.createElement('span');
-            pill.className = 'selected-pill';
-            const text = state.selectedReserves.length === activeCount ? 'All Parks Selected' : `${state.selectedReserves.length} Parks Selected`;
-            pill.innerHTML = `${text}<span class="selected-pill-remove" data-id="clear-all">\u00d7</span>`;
-            triggerEl.appendChild(pill);
-        } else {
-            state.selectedReserves.forEach(id => {
-                const r = reserves.find(x => x.id === id);
-                if (!r) return;
-                const pill = document.createElement('span');
-                pill.className = 'selected-pill';
-                pill.innerHTML = `${r.shortName}<span class="selected-pill-remove" data-id="${r.id}">\u00d7</span>`;
-                triggerEl.appendChild(pill);
-            });
-        }
+    // Note: the dropdown's updateSelection already sets state.selectedReserves.
+    // We keep this function for compatibility with other call sites (view toggle, etc.).
+    if (Array.isArray(reserveIds)) {
+        state.selectedReserves = reserveIds;
+    } else if (reserveIds) {
+        state.selectedReserves = [reserveIds];
     }
 
-    // Update stats bar
+    // The redesigned custom dropdown owns checkbox + pill syncing internally.
+    // We only do the shared side effects here.
+
+    // Update stats bar (used by the floating stats and other places)
     const statsName = document.getElementById('stats-reserve-name');
     if (statsName) {
         if (state.selectedReserves.length === 1) {
@@ -181,7 +151,7 @@ function selectReserve(reserveIds) {
         }
     }
 
-    // Scroll to search form
+    // Scroll to the search area when user selects via other means
     scrollToElement('#availability');
 }
 
@@ -211,43 +181,56 @@ function initSearchForm() {
         });
     });
 
-    // Remove old static display element
+    // =====================================================
+    // REDESIGNED CUSTOM MULTI-RESERVE DROPDOWN
+    // - Cleaner structure, better keyboard support (arrows, typeahead, toggle)
+    // - Still uses native checkboxes for excellent accessibility
+    // - Same external behavior & state sync (no impact on search/results)
+    // =====================================================
+
+    // Remove legacy display element from original HTML
     document.getElementById('custom-select-display')?.remove();
 
-    // Build pill trigger
+    // Build the trigger area that shows pills or placeholder
     const trigger = document.createElement('div');
     trigger.className = 'custom-select-trigger';
     trigger.id = 'custom-select-trigger';
+    trigger.setAttribute('tabindex', '-1'); // managed via wrapper
     const placeholder = document.createElement('span');
     placeholder.className = 'custom-select-placeholder';
     placeholder.textContent = 'Select one or more reserves…';
     trigger.appendChild(placeholder);
     wrapper.insertBefore(trigger, dropdown);
 
-    // Chevron arrow
+    // Chevron arrow (visual only)
     const arrow = document.createElement('span');
     arrow.className = 'custom-select-arrow';
     arrow.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
     wrapper.appendChild(arrow);
 
-    // Search box inside dropdown
+    // Search input inside the dropdown (for filtering options)
     const searchInput = document.createElement('input');
     searchInput.type = 'text';
     searchInput.className = 'dropdown-search';
     searchInput.placeholder = 'Search reserves…';
+    searchInput.setAttribute('aria-label', 'Search tiger reserves');
     dropdown.prepend(searchInput);
+
+    // Live filter as user types
     searchInput.addEventListener('input', (e) => {
-        const q = e.target.value.toLowerCase();
-        dropdown.querySelectorAll('.custom-option').forEach(opt => {
-            opt.style.display = (opt.dataset.reserveName || '').includes(q) ? '' : 'none';
+        const q = e.target.value.toLowerCase().trim();
+        const options = dropdown.querySelectorAll('.custom-option:not(.select-all-option)');
+        options.forEach(opt => {
+            const name = opt.dataset.reserveName || '';
+            opt.style.display = name.includes(q) ? '' : 'none';
         });
     });
     searchInput.addEventListener('click', e => e.stopPropagation());
 
-    // Populate reserve options
+    // Populate options (native checkboxes = great a11y + easy multi-select)
     const activeReserves = reserves.filter(r => r.status !== 'coming-soon');
-    
-    // Select All option
+
+    // Select All
     const selectAllLabel = document.createElement('label');
     selectAllLabel.className = 'custom-option select-all-option';
     selectAllLabel.innerHTML = `<input type="checkbox" value="all" id="select-all-reserves" /><span><strong>Select All Parks</strong></span>`;
@@ -258,14 +241,40 @@ function initSearchForm() {
         label.className = 'custom-option';
         label.dataset.reserveId = r.id;
         label.dataset.reserveName = r.name.toLowerCase();
+        label.tabIndex = -1; // we manage focus manually for arrows
         label.innerHTML = `<input type="checkbox" value="${r.id}" /><span>${r.name}</span>`;
         dropdown.appendChild(label);
     });
 
-    // Rebuild pills from state
-    function syncTrigger() {
+    // --- State sync helpers (centralized to avoid drift) ---
+    let currentFocusIndex = -1; // for keyboard arrow navigation
+
+    function getVisibleOptions() {
+        return Array.from(dropdown.querySelectorAll('.custom-option:not(.select-all-option)'))
+            .filter(opt => opt.style.display !== 'none');
+    }
+
+    function syncCheckboxesFromState() {
+        const allCbs = dropdown.querySelectorAll('.custom-option input[type="checkbox"]');
+        const selectAllCb = dropdown.querySelector('#select-all-reserves');
+        const parkCbs = Array.from(dropdown.querySelectorAll('.custom-option:not(.select-all-option) input[type="checkbox"]'));
+
+        parkCbs.forEach(cb => {
+            cb.checked = state.selectedReserves.includes(cb.value);
+            const label = cb.closest('.custom-option');
+            if (label) label.classList.toggle('is-checked', cb.checked);
+        });
+
+        if (selectAllCb) {
+            const activeCount = activeReserves.length;
+            selectAllCb.checked = state.selectedReserves.length === activeCount && activeCount > 0;
+        }
+    }
+
+    function syncPills() {
         trigger.innerHTML = '';
-        const activeCount = reserves.filter(r => r.status !== 'coming-soon').length;
+        const activeCount = activeReserves.length;
+
         if (state.selectedReserves.length === 0) {
             trigger.appendChild(placeholder);
         } else if (state.selectedReserves.length > 2) {
@@ -284,55 +293,129 @@ function initSearchForm() {
                 trigger.appendChild(pill);
             });
         }
-        dropdown.querySelectorAll('.custom-option').forEach(opt => {
-            const cb = opt.querySelector('input');
-            if (cb) opt.classList.toggle('is-checked', cb.checked);
-        });
     }
 
-    // Remove pill on × click
+    function updateSelection(newIds) {
+        // Dedup + preserve order of appearance in UI
+        const unique = [...new Set(newIds)];
+        state.selectedReserves = unique;
+
+        syncCheckboxesFromState();
+        syncPills();
+        selectReserve([...state.selectedReserves]);
+    }
+
+    // --- Keyboard navigation (redesigned for proper combobox-like experience) ---
+    function handleDropdownKeydown(e) {
+        const visibleOpts = getVisibleOptions();
+        if (!visibleOpts.length) return;
+
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            currentFocusIndex = (currentFocusIndex + 1) % visibleOpts.length;
+            visibleOpts[currentFocusIndex].focus();
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            currentFocusIndex = (currentFocusIndex - 1 + visibleOpts.length) % visibleOpts.length;
+            visibleOpts[currentFocusIndex].focus();
+        } else if (e.key === ' ' || e.key === 'Enter') {
+            // Toggle the focused option's checkbox
+            const focused = document.activeElement;
+            if (focused && focused.classList.contains('custom-option')) {
+                e.preventDefault();
+                const cb = focused.querySelector('input[type="checkbox"]');
+                if (cb) {
+                    cb.checked = !cb.checked;
+                    // Trigger change manually for consistency
+                    const changeEvent = new Event('change', { bubbles: true });
+                    cb.dispatchEvent(changeEvent);
+                }
+            }
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            toggleDropdown(false);
+            wrapper.focus();
+        } else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
+            // Type-ahead: focus search and let it filter
+            searchInput.focus();
+            // Let the character go into the search input naturally
+        }
+    }
+
+    function toggleDropdown(forceOpen) {
+        const currentlyHidden = dropdown.classList.contains('hidden');
+        let shouldOpen;
+        if (forceOpen === undefined) {
+            shouldOpen = currentlyHidden; // if it was hidden (closed), now open it
+        } else {
+            shouldOpen = !!forceOpen;
+        }
+
+        dropdown.classList.toggle('hidden', !shouldOpen);
+        wrapper.classList.toggle('open', shouldOpen);
+        wrapper.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+
+        if (shouldOpen) {
+            currentFocusIndex = -1;
+            searchInput.focus();
+            // select() optional for search UX
+        } else {
+            wrapper.focus();
+        }
+    }
+
+    // Pill removal (works for both single pills and "clear all")
     trigger.addEventListener('click', (e) => {
         const btn = e.target.closest('.selected-pill-remove');
         if (!btn) return;
+
         e.stopPropagation();
+
         const id = btn.dataset.id;
-        
+        let newSelection = [...state.selectedReserves];
+
         if (id === 'clear-all') {
+            newSelection = [];
+            // Uncheck everything including select-all
             dropdown.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-            state.selectedReserves = [];
         } else {
+            newSelection = newSelection.filter(x => x !== id);
             const cb = dropdown.querySelector(`input[value="${id}"]`);
             if (cb) cb.checked = false;
-            state.selectedReserves = state.selectedReserves.filter(x => x !== id);
-            
-            // Uncheck 'Select All' if a specific item is unchecked
+
             const selectAllCb = dropdown.querySelector('#select-all-reserves');
             if (selectAllCb) selectAllCb.checked = false;
         }
-        
-        syncTrigger();
-        selectReserve([...state.selectedReserves]);
+
+        updateSelection(newSelection);
     });
 
-    // Toggle dropdown open/close
+    // Open / close the dropdown
     wrapper.addEventListener('click', (e) => {
-        if (e.target.closest('.custom-option') || e.target.closest('.selected-pill-remove') || e.target === searchInput) return;
-        const isOpen = !dropdown.classList.contains('hidden');
-        dropdown.classList.toggle('hidden', isOpen);
-        wrapper.classList.toggle('open', !isOpen);
-        wrapper.setAttribute('aria-expanded', !isOpen);
-        if (!isOpen) searchInput.focus();
+        // Don't toggle if user clicked inside an option or a pill remove
+        if (e.target.closest('.custom-option') || e.target.closest('.selected-pill-remove') || e.target === searchInput) {
+            return;
+        }
+        toggleDropdown();
     });
 
-    // Keyboard accessibility for dropdown
+    // Basic keyboard to open the dropdown
     wrapper.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if ((e.key === 'Enter' || e.key === ' ') && !dropdown.classList.contains('hidden') === false) {
+            // Only act if closed
             e.preventDefault();
-            wrapper.click();
+            toggleDropdown(true);
         }
     });
 
-    // Close when clicking outside
+    // Keyboard navigation when the dropdown list has focus (arrows etc)
+    dropdown.addEventListener('keydown', handleDropdownKeydown);
+
+    // Note: We rely on native <label> + checkbox behavior for mouse clicks (no manual toggle here).
+    // The keydown handler on the dropdown handles keyboard activation (arrows + Space/Enter).
+    // This prevents double-toggling that was breaking selection in the previous redesign.
+
+    // Close on outside click
     document.addEventListener('click', (e) => {
         if (!wrapper.contains(e.target)) {
             dropdown.classList.add('hidden');
@@ -341,27 +424,32 @@ function initSearchForm() {
         }
     });
 
-    // Handle checkbox changes
+    // Central change handler for all checkboxes (including Select All)
     dropdown.addEventListener('change', (e) => {
         if (e.target.type !== 'checkbox') return;
-        
+
         const isSelectAll = e.target.value === 'all';
-        const allParkCheckboxes = Array.from(dropdown.querySelectorAll('.custom-option:not(.select-all-option) input[type="checkbox"]'));
-        
+        const parkCbs = Array.from(dropdown.querySelectorAll('.custom-option:not(.select-all-option) input[type="checkbox"]'));
+
         if (isSelectAll) {
-            const isChecked = e.target.checked;
-            allParkCheckboxes.forEach(cb => cb.checked = isChecked);
+            const checked = e.target.checked;
+            parkCbs.forEach(cb => cb.checked = checked);
         } else {
+            // Keep Select All in sync
             const selectAllCb = dropdown.querySelector('#select-all-reserves');
             if (selectAllCb) {
-                selectAllCb.checked = allParkCheckboxes.every(cb => cb.checked);
+                selectAllCb.checked = parkCbs.every(cb => cb.checked);
             }
         }
-        
-        const checked = Array.from(dropdown.querySelectorAll('.custom-option:not(.select-all-option) input:checked')).map(cb => cb.value);
-        selectReserve(checked);
-        syncTrigger();
+
+        // Derive final selection from actual checked state (single source of truth)
+        const checkedIds = parkCbs.filter(cb => cb.checked).map(cb => cb.value);
+        updateSelection(checkedIds);
     });
+
+    // Initial sync from any pre-existing state (e.g. if restored later)
+    syncCheckboxesFromState();
+    syncPills();
 
     // Handle form submit
     form.addEventListener('submit', (e) => {
@@ -372,7 +460,7 @@ function initSearchForm() {
         syncSearchFilters();
         if (state.selectedReserves.length === 0 || !state.selectedDate) {
             wrapper.style.outline = '2px solid #C92A2A';
-            alert("Please select at least one Tiger Reserve to check availability.");
+            showToast("Please select at least one Tiger Reserve to check availability.", "error");
             setTimeout(() => wrapper.style.outline = '', 1500);
             return;
         }
@@ -419,6 +507,9 @@ async function fetchAndRenderAvailability() {
 
     if (!resultsEl || !loadingState) return;
     if (state.selectedReserves.length === 0 || !state.selectedDate) return;
+
+    // Reset live indicator at start of new fetch (additive, no impact to data)
+    document.getElementById('live-data-indicator')?.classList.add('hidden');
 
     // Show Skeleton Loaders instead of generic spinner
     resultsEl.classList.remove('hidden');
@@ -504,6 +595,22 @@ async function fetchAndRenderAvailability() {
         renderCalendarView();
     } else {
         renderAvailabilityGrid();
+    }
+
+    // Show live data indicator (only on successful results). Non-breaking additive UI.
+    const indicator = document.getElementById('live-data-indicator');
+    const textEl = document.getElementById('live-data-text');
+    const hasValidData = state.currentAvailabilityData && state.currentAvailabilityData.some(r => !r.error && (r.zones || r.daysData));
+    if (indicator) {
+        if (hasValidData) {
+            indicator.classList.remove('hidden');
+            if (textEl) {
+                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                textEl.textContent = `Live from MPOnline • ${time}`;
+            }
+        } else {
+            indicator.classList.add('hidden');
+        }
     }
 }
 

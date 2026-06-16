@@ -329,6 +329,22 @@
   appearance: none;
 }
 
+/* Ensure the selected date value is clearly visible (high weight + explicit color) */
+#search-date {
+  font-weight: 700 !important;
+  color: #e2c176 !important; /* Brighter gold for maximum visibility in the input */
+  background: rgba(47, 89, 56, 0.12) !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--accent-gold) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+#search-date::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 0.6;
+}
+
 /* Custom dropdown arrow for native selects */
 select.search-input {
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
@@ -345,58 +361,11 @@ select.search-input {
   margin: 0 8px;
 }
 
-/* Custom Select (Dropdown for Reserves) */
-.custom-select-wrapper {
-  outline: none;
-  position: relative;
-}
-
-.custom-select-display {
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.custom-select-dropdown {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 0;
-  width: 320px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-  border-radius: 0; /* Square corners */
-  padding: 12px 0;
-  box-shadow: var(--shadow-lg);
-  z-index: 9999;
-  max-height: 350px; /* Prevent it from overflowing bottom of screen */
-  overflow-y: auto;  /* Add scrolling for long lists */
-}
-
-/* Scrollbar for dropdown */
-.custom-select-dropdown::-webkit-scrollbar { width: 4px; }
-.custom-select-dropdown::-webkit-scrollbar-track { background: var(--bg-secondary); }
-.custom-select-dropdown::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 0; }
-.custom-select-dropdown::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
-
-.custom-select-option {
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.custom-select-option:hover {
-  background: var(--bg-secondary);
-}
-
-.custom-select-icon {
-  width: 40px;
-  height: 40px;
+/* 
+  Legacy custom select styles (previous version) removed during redesign.
+  Current implementation uses .custom-select-trigger + .custom-option + .selected-pill
+  (see below + focus improvements near end of file).
+*/
   border-radius: 4px;
   background: var(--bg-tertiary);
   display: flex;
@@ -450,12 +419,44 @@ select.search-input {
 .availability-summary {
   display: flex;
   justify-content: space-around;
-  padding: 24px;
-  background: var(--bg-secondary);
-  border-radius: 6px;
-  border: 1px solid var(--border-light);
-  margin-top: 40px;
-  margin-bottom: 32px;
+  padding: 20px 16px;
+  background: #1a1f1c;
+  border-radius: 12px;
+  border: 2px solid var(--border-light);
+  margin-top: 20px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Live data indicator - trust signal (live-only mode, no simulated data) */
+.live-data-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-green, #22c55e);
+  border-radius: 50%;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@media (max-width: 600px) {
+  .live-data-indicator {
+    font-size: 0.7rem;
+  }
 }
 
 .summary-item {
@@ -467,20 +468,32 @@ select.search-input {
 
 .summary-value {
   font-family: var(--font-display);
-  font-size: 2.5rem;
-  font-weight: 700;
+  font-size: 2.8rem;
+  font-weight: 800;
   line-height: 1;
+  color: var(--text-primary);
 }
 
 .summary-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.text-available { color: var(--accent-green); }
-.text-full { color: var(--accent-red); }
+.text-available { 
+  color: #4ade80; 
+  text-shadow: 0 2px 4px rgba(74, 222, 128, 0.2);
+}
+.text-full { 
+  color: #f87171; 
+}
+.text-gradient {
+  background: linear-gradient(90deg, var(--accent-gold), #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
 /* ==========================================================================
    ZONES GRID & CARDS (Single Day View)
@@ -638,6 +651,11 @@ select.search-input {
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
   scroll-snap-type: x proximity;
+  background: #161b18;
+  border: 2px solid #2f3531;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
 }
 
 .calendar-table th:first-child,
@@ -661,11 +679,12 @@ select.search-input {
 
 .calendar-table th,
 .calendar-table td {
-  padding: 18px 12px;
+  padding: 16px 10px;
   border-bottom: 1px solid var(--border-light);
   border-right: 1px solid var(--bg-secondary);
   text-align: center;
-  transition: background 0.2s ease;
+  transition: all 0.15s ease;
+  vertical-align: middle;
 }
 
 .calendar-table th:last-child,
@@ -682,37 +701,65 @@ select.search-input {
   font-weight: 600;
   color: var(--text-secondary);
   backdrop-filter: blur(8px);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .calendar-table td {
   background: transparent;
 }
 
+/* Redesigned calendar cells - clear clickable affordance, high contrast on dark bg */
 .cal-cell-interactive {
   cursor: pointer;
   position: relative;
-  z-index: 1;
+  border-radius: 6px;
+  transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid transparent;
 }
 
-.cal-cell-interactive::before {
-  content: '';
-  position: absolute;
-  top: 4px; left: 4px; right: 4px; bottom: 4px;
+.cal-cell-interactive:hover {
+  background: rgba(226, 193, 118, 0.08);
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.cal-cell-interactive:active {
+  transform: scale(0.985);
+  background: rgba(226, 193, 118, 0.15);
+  border-color: var(--accent-gold);
+}
+
+/* The actual availability chip inside the cell - now the star of the show */
+.cal-cell-interactive .avail-chip {
+  min-width: 56px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 2px solid var(--border-light);
   background: var(--bg-secondary);
-  border-radius: 4px;
-  z-index: -1;
-  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+  letter-spacing: 0.3px;
 }
 
-.cal-cell-interactive:hover::before {
-  background: var(--border-light);
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+.cal-cell-interactive:hover .avail-chip {
+  border-color: var(--accent-gold);
+  background: rgba(226, 193, 118, 0.12);
+  box-shadow: 0 6px 18px rgba(226, 193, 118, 0.3);
+  transform: scale(1.06);
+  color: #fff;
 }
 
-.cal-cell-interactive:active::before {
-  transform: scale(0.95);
-  background: var(--bg-secondary);
+.cal-cell-interactive:active .avail-chip {
+  transform: scale(0.94);
+  background: rgba(226, 193, 118, 0.22);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 .cal-date-header {
@@ -1021,35 +1068,66 @@ select.search-input {
    AVAILABILITY TABLE (Single Day view — dynamically generated by JS)
    ========================================================================== */
 .availability-table-wrapper {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-  border-radius: 6px;
-  overflow: hidden;
-  margin-bottom: 16px;
+  background: #161b18;
+  border: 2px solid #2f3531;
+  border-radius: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.results-section-header {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+  padding-left: 4px;
+  border-left: 3px solid var(--accent-gold);
+}
+
+/* Improve mobile table experience */
+@media (max-width: 768px) {
+  .availability-table-wrapper {
+    margin-left: -8px;
+    margin-right: -8px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  .availability-table th,
+  .availability-table td {
+    padding: 12px 10px;
+    font-size: 0.88rem;
+  }
 }
 
 .availability-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
+  background: #161b18;
 }
 
 .availability-table th {
-  background: var(--bg-tertiary);
-  padding: 14px 20px;
-  font-size: 0.78rem;
+  background: #252a27;
+  padding: 16px 20px;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  font-weight: 600;
-  border-bottom: 1px solid var(--border-light);
+  letter-spacing: 0.12em;
+  color: #a1a8a3;
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-light);
 }
 
 .availability-table td {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border-light);
+  padding: 18px 20px;
+  border-bottom: 1px solid #2a302d;
   vertical-align: middle;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  color: var(--text-primary);
 }
 
 .availability-table tr:last-child td {
@@ -1057,7 +1135,13 @@ select.search-input {
 }
 
 .availability-table tbody tr:hover {
-  background: var(--bg-tertiary);
+  background: #1f2521;
+}
+
+.table-zone-name {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1rem;
 }
 
 .table-zone-name {
@@ -1068,12 +1152,13 @@ select.search-input {
 }
 
 .table-zone-meta {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-top: 3px;
+  font-size: 0.7rem;
+  color: #8a9590;
+  margin-top: 4px;
   display: flex;
-  gap: 4px;
+  gap: 5px;
   align-items: center;
+  font-weight: 500;
 }
 
 /* Zone type badges */
@@ -1099,59 +1184,49 @@ select.search-input {
   border-left: 3px solid var(--text-muted);
 }
 
-/* Availability chips */
+/* Availability chips - redesigned for better visibility on dark backgrounds */
 .avail-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  min-width: 60px;
-  transition: all 0.2s;
-  background: transparent;
-}
-
-.avail-chip::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.avail-chip.available {
+  font-size: 0.95rem;
+  font-weight: 800;
+  min-width: 64px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--border-light);
+  background: var(--bg-secondary);
   color: var(--text-primary);
-  border: 1px solid var(--border-light);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  transition: all 0.15s ease;
+  position: relative;
+  letter-spacing: 0.5px;
 }
-.avail-chip.available::before {
-  background: var(--accent-green);
-  box-shadow: 0 0 8px var(--accent-green);
+
+/* Status indicators - strong contrast, no low-visibility dots that blend */
+.avail-chip.available {
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+  background: rgba(226, 193, 118, 0.08);
 }
 
 .avail-chip.limited {
+  border-color: #f59e0b;
   color: var(--text-primary);
-  border: 1px solid var(--border-light);
-}
-.avail-chip.limited::before {
-  background: #f59e0b;
-  box-shadow: 0 0 8px #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
 }
 
 .avail-chip.full {
+  border-color: var(--accent-red);
   color: var(--text-muted);
-  border: 1px solid transparent;
-}
-.avail-chip.full::before {
-  background: var(--accent-red);
+  background: rgba(239, 68, 68, 0.06);
+  opacity: 0.85;
 }
 
-.avail-chip-morning.available::before,
-.avail-chip-evening.available::before {
-  background: var(--accent-gold);
-  box-shadow: 0 0 8px var(--accent-gold);
+/* Remove old dot indicator - cleaner look, number is the focus */
+.avail-chip::before {
+  display: none;
 }
 
 /* Book button inside table */
@@ -1364,6 +1439,27 @@ select.search-input {
   flex-shrink: 0;
 }
 
+/* Improved focus and keyboard states for redesigned custom multi-select */
+.custom-select-wrapper:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.custom-option:focus-within,
+.custom-option:focus {
+  background: var(--bg-secondary);
+  outline: 1px solid var(--accent-gold);
+}
+
+.custom-option input[type="checkbox"]:focus-visible + span {
+  text-decoration: underline;
+}
+
+.dropdown-search:focus-visible {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 2px rgba(226, 193, 118, 0.2);
+}
+
 /* ==========================================================================
    CALENDAR TABLE WRAPPER (generated by renderCalendarView)
    ========================================================================== */
@@ -1419,41 +1515,49 @@ select.search-input {
 }
 
 .cal-tier-2 th {
-  font-size: 0.7rem;
-  padding: 6px 4px;
+  font-size: 0.65rem;
+  padding: 4px 2px;
   text-align: center;
   font-weight: 700;
   background: var(--bg-tertiary);
+  letter-spacing: 1px;
 }
 
-.morning-col { color: #d97706; }
-.evening-col { color: #a78bfa; }
+.morning-col { 
+  color: #f59e0b; 
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 2px;
+}
+.evening-col { 
+  color: #a78bfa; 
+  background: rgba(167, 139, 250, 0.1);
+  border-radius: 2px;
+}
 
 .cal-cell-empty {
   color: var(--text-muted);
-  opacity: 0.5;
-  font-size: 0.8rem;
+  opacity: 0.45;
+  font-size: 0.75rem;
+  font-weight: 500;
   text-align: center;
+  padding: 4px 8px;
 }
 
 .cal-cell-closed {
   color: var(--text-muted);
   background: var(--bg-tertiary);
-  font-size: 0.8rem;
-  border-radius: 4px;
-  padding: 2px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 10px;
   display: inline-block;
   text-align: center;
+  border: 1px solid var(--border-light);
+  opacity: 0.7;
 }
 
-.cal-cell-interactive {
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.cal-cell-interactive:hover {
-  background: var(--bg-tertiary);
-}
+/* Old duplicate styles removed during calendar redesign for consistency.
+   The main .cal-cell-interactive rules (with improved hover/active) are defined earlier in the Calendar View section. */
 
 /* date picker dark fix */
 .search-input[type="date"]::-webkit-calendar-picker-indicator {
@@ -1586,16 +1690,67 @@ select.search-input {
 .toast.warning { border-left: 4px solid var(--accent-gold); }
 
 /* ==========================================================================
-   FLATPICKR OVERRIDES
+   FLATPICKR OVERRIDES - Dark themed for consistency with site
+   Selected date now clearly visible with good contrast
    ========================================================================== */
 .flatpickr-calendar {
-  background: var(--bg-secondary) !important;
-  border: 1px solid var(--border-light) !important;
-  box-shadow: 0 16px 48px rgba(0,0,0,0.15) !important;
-  border-radius: 6px !important;
-  padding: 12px;
+  background: #1a1f1c !important; /* Deep charcoal forest to match premium dark theme */
+  border: 2px solid var(--accent-gold) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6) !important;
+  border-radius: 10px !important;
+  padding: 16px;
+  color: #e5e7eb !important;
+  font-family: var(--font-sans) !important;
 }
 
+.flatpickr-months .flatpickr-month {
+  color: #e5e7eb !important;
+  fill: #e5e7eb !important;
+  font-weight: 600 !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  background: #1f2521 !important;
+  color: #e5e7eb !important;
+}
+
+.flatpickr-weekdays {
+  color: var(--text-muted) !important;
+}
+
+.flatpickr-day {
+  color: #d1d5db !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  font-size: 0.95rem !important;
+}
+
+.flatpickr-day:hover {
+  background: #2f3531 !important;
+  color: #fff !important;
+  transform: scale(1.05) !important;
+}
+
+/* Extra 10X visibility for all interactive days in the picker */
+.flatpickr-day .flatpickr-day-number {
+  font-weight: 600 !important;
+}
+
+.flatpickr-day.selected .flatpickr-day-number,
+.flatpickr-day.selected:hover .flatpickr-day-number {
+  font-weight: 900 !important;
+  color: #fff !important;
+}
+
+.flatpickr-day.today {
+  border-color: var(--accent-gold) !important;
+  color: var(--accent-gold) !important;
+  font-weight: 600;
+}
+
+/* Selected date - MAXIMUM visibility. 10X contrast fix.
+   Strong gold/green accent bg + white text + extra ring/shadow so it NEVER blends with the dark calendar background.
+*/
 .flatpickr-day.selected, 
 .flatpickr-day.startRange, 
 .flatpickr-day.endRange, 
@@ -1614,21 +1769,11 @@ select.search-input {
 .flatpickr-day.selected.nextMonthDay, 
 .flatpickr-day.startRange.nextMonthDay, 
 .flatpickr-day.endRange.nextMonthDay {
-  background: var(--accent-gold) !important;
-  border-color: var(--accent-gold) !important;
-  color: var(--text-on-accent) !important;
-  font-weight: 700 !important;
-}
-
-.flatpickr-day:hover {
-  background: var(--border-light) !important;
-}
-
-.flatpickr-months .flatpickr-month {
-  color: var(--text-primary); !important;
-  fill: #fff !important;
-}
-
-.flatpickr-current-month .flatpickr-monthDropdown-months {
-  background: var(--bg-secondary) !important;
+  background: #3d6f4a !important; /* Brighter forest green for high visibility selected state */
+  border-color: #e2c176 !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 0 4px rgba(226, 193, 118, 0.5), 0 6px 16px rgba(0,0,0,0.5) !important;
+  outline: 3px solid #e2c176 !important;
+  outline-offset: -3px !important;
 }
